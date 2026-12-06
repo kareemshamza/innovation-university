@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Innovation University</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<style>
+:root{
+  --navy:#102a43;--navy2:#173f5f;--teal:#18a6a0;--mint:#dff7f2;
+  --bg:#f3f6fa;--ink:#243447;--muted:#64748b;--line:#e2e8f0;
+  --shadow:0 12px 35px rgba(16,42,67,.16);
+  --surface:rgba(255,255,255,0.88);--soft:rgba(248,250,252,0.85);
+  --head:#edf5f7;--title:#102a43;
+  --bg-img:url("innovation uni_2.jpeg"),url("innovation-uni_2.jpg"),url("innovation uni.jpeg")
+}
+:root[data-theme=dark]{
+  --bg:#0d1620;--surface:rgba(21,34,49,0.88);--soft:rgba(27,43,60,0.85);
+  --head:#1e3246;--title:#e6f1fa;--ink:#d3dee8;--muted:#93a7ba;
+  --line:#2a3d51;--mint:#123f3e
+}
+*{box-sizing:border-box}
+body{
+  margin:0;color:var(--ink);font-family:Inter,"Segoe UI",Tahoma,Arial,sans-serif;
+  background:linear-gradient(rgba(243,246,250,0.68),rgba(243,246,250,0.76)),var(--bg-img) center/cover fixed no-repeat;
+  min-height:100vh
+}
+:root[data-theme=dark] body{
+  background:linear-gradient(rgba(13,22,32,0.76),rgba(13,22,32,0.84)),var(--bg-img) center/cover fixed no-repeat
+}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+
+#loginScreen{
+  min-height:100vh;
+  background:linear-gradient(135deg,rgba(12,32,54,0.62),rgba(23,77,99,0.62)),var(--bg-img) center/cover fixed no-repeat;
+  display:grid;place-items:center;padding:24px;position:relative
+}
+.lang-top{position:absolute;top:22px;right:24px}.lang-top select{border:1px solid #ffffff55;background:#102a43aa;color:white;padding:10px 14px;border-radius:10px}.lang-top option{color:#102a43}
+[dir="rtl"] .lang-top{right:auto;left:24px}
+.login-card{width:min(100%,460px);background:var(--surface);color:var(--ink);border-radius:24px;padding:34px;box-shadow:0 25px 70px rgba(6,23,39,.45);backdrop-filter:blur(8px)}
+.brand-mark{width:62px;height:62px;display:grid;place-items:center;background:var(--mint);color:var(--teal);border-radius:18px;font-size:30px;margin:0 auto 14px}
+.login-card h1{text-align:center;color:var(--title);font-size:25px;margin:0}.tagline{text-align:center;color:var(--teal);margin:8px 0 22px;font-weight:600;letter-spacing:.3px}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--soft);padding:5px;border-radius:12px;margin-bottom:20px;border:1px solid var(--line)}
+.auth-tab{border:0;background:transparent;padding:10px;border-radius:9px;font-weight:600;color:var(--muted);transition:.2s;font-size:14px}
+.auth-tab.active{background:var(--surface);color:var(--title);box-shadow:0 2px 8px rgba(16,42,67,.08)}
+.login-card h2{margin:0 0 6px;text-align:center;color:var(--title)}.hint{text-align:center;color:var(--muted);margin:0 0 20px;font-size:13px;line-height:1.6}
+.device-badge{background:var(--soft);border:1px solid var(--line);color:var(--muted);font-size:12px;padding:8px 12px;border-radius:10px;text-align:center;margin-bottom:16px}
+.field{margin:12px 0}.field label{display:block;font-weight:650;font-size:13px;margin-bottom:6px}.field input,.field select,.field textarea,.control{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--surface);outline:none;color:var(--ink)}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px #18a6a018}
+.primary{background:var(--teal);color:white;border:0;border-radius:10px;padding:12px 16px;font-weight:700;transition:.2s}.primary:hover{background:#128984;transform:translateY(-1px)}.primary:disabled{opacity:.6;cursor:not-allowed;transform:none}.full{width:100%;margin-top:10px}
+
+.app{min-height:100vh;display:flex}.sidebar{width:265px;background:rgba(16,42,67,0.92);backdrop-filter:blur(8px);color:white;padding:24px 16px;display:flex;flex-direction:column;flex-shrink:0;position:sticky;top:0;height:100vh;overflow-y:auto}.side-brand{padding:8px 12px 28px;border-bottom:1px solid #ffffff20;margin-bottom:20px}.side-brand strong{display:block;font-size:21px;letter-spacing:.3px}.side-brand span{color:#82d9d0;font-size:12px;display:block;margin-top:5px}.nav-label{font-size:10px;color:#91a8bc;text-transform:uppercase;letter-spacing:1.5px;padding:0 12px 8px}.nav-btn{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:#dce7ef;padding:12px;border-radius:10px;text-align:start;margin:3px 0;font-size:14px}.nav-btn:hover,.nav-btn.active{background:#ffffff18;color:white}.nav-btn .ico{width:22px;text-align:center;font-size:17px}.nav-sub{padding-inline-start:22px;display:none}.nav-sub.open{display:block}.nav-sub .nav-btn{font-size:13px;padding:10px 12px}.side-bottom{margin-top:auto;border-top:1px solid #ffffff20;padding-top:16px}.logout{width:100%;padding:11px;border:1px solid #ffffff35;color:white;background:#ffffff10;border-radius:10px}
+.main{flex:1;min-width:0;padding:28px 32px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:26px;background:var(--surface);padding:14px 20px;border-radius:16px;box-shadow:var(--shadow);backdrop-filter:blur(6px)}.topbar h2{margin:0;color:var(--title);font-size:22px}
+.topbar-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lang-app{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 12px;border-radius:12px;font-size:13px;outline:none;cursor:pointer}
+.user-chip{background:var(--soft);color:var(--ink);border:1px solid var(--line);padding:8px 13px;border-radius:12px;display:flex;align-items:center;gap:10px;font-size:13px}.avatar{width:30px;height:30px;border-radius:10px;background:var(--mint);display:grid;place-items:center;color:#087f79}
+.impersonate-bar{background:#f59e0b;color:#102a43;padding:12px 18px;border-radius:12px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700;box-shadow:var(--shadow)}
+.impersonate-bar button{background:#102a43;color:#fff;border:0;padding:8px 14px;border-radius:8px;font-size:12px}
+.page{display:none}.page.active{display:block}.hero{background:linear-gradient(115deg,rgba(18,52,81,0.88),rgba(22,143,145,0.86));color:white;padding:30px;border-radius:18px;box-shadow:var(--shadow);margin-bottom:22px;position:relative;overflow:hidden;backdrop-filter:blur(4px)}.hero h1{font-size:26px;margin:0 0 10px}.hero p{margin:0;color:#e0f3f2;line-height:1.7}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:22px}.stat,.panel,.tile{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:var(--shadow);margin-bottom:18px;backdrop-filter:blur(6px)}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;color:var(--title);margin-top:8px}.stat .symbol{float:inline-end;font-size:22px}
+.grid-two{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}.panel h3{margin:0 0 15px;color:var(--title);font-size:17px}.muted{color:var(--muted);font-size:13px;line-height:1.7}.badge{display:inline-block;background:var(--mint);color:#087f79;padding:4px 9px;border-radius:20px;font-size:11px;font-weight:700}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.field.full-width{grid-column:1/-1}.field textarea{min-height:90px;resize:vertical}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;min-width:620px;background:var(--surface);color:var(--ink)}th,td{padding:13px 14px;text-align:start;border-bottom:1px solid var(--line);font-size:13px}th{background:var(--head);color:var(--title)}tr:last-child td{border-bottom:0}tr.day-sep td{background:var(--head);color:var(--title);font-weight:700;padding:10px 14px;border-top:2px solid var(--teal)}
+.list-card{padding:14px 0;border-bottom:1px solid var(--line)}.list-card:last-child{border:0}.list-card h4{margin:0 0 6px;color:var(--title)}.list-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.7;white-space:pre-wrap}.list-card a,.course-hub-link{color:var(--teal);font-weight:700;text-decoration:none}.course-hub-link:hover{text-decoration:underline}
+.courses-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.course-card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow);display:flex;flex-direction:column;transition:.2s}
+.course-card:hover{transform:translateY(-3px)}
+.course-banner{height:92px;padding:16px;color:#fff;display:flex;justify-content:space-between;align-items:flex-start;background:linear-gradient(135deg,#173f5f,#18a6a0)}
+.course-body{padding:16px;flex:1;display:flex;flex-direction:column;gap:8px}
+.course-code{font-size:12px;font-weight:700;color:var(--teal)}
+.course-title{font-size:16px;font-weight:700;color:var(--title);margin:0}
+.prog-bar{height:8px;background:var(--soft);border-radius:99px;overflow:hidden;margin-top:6px}.prog-fill{height:100%;background:var(--teal)}
+.assign-row{display:flex;gap:14px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:var(--soft)}
+.assign-icon{width:42px;height:42px;border-radius:12px;background:#fce7f3;color:#db2777;display:grid;place-items:center;font-weight:700;flex-shrink:0}
+.modal{position:fixed;inset:0;background:rgba(10,22,36,.68);display:grid;place-items:center;padding:16px;z-index:30}
+.modal-box{background:var(--surface);color:var(--ink);width:min(100%,760px);max-height:90vh;overflow-y:auto;border-radius:20px;padding:24px;box-shadow:0 25px 60px rgba(0,0,0,.35)}
+.admin-box{background:var(--soft);border:1px dashed var(--teal);padding:16px;border-radius:14px;margin:14px 0}
+.admin-box h5{margin:0 0 10px;color:var(--title);font-size:14px}
+.toast{position:fixed;bottom:22px;inset-inline-end:22px;background:var(--navy);color:white;padding:13px 18px;border-radius:12px;box-shadow:var(--shadow);z-index:40;max-width:340px;white-space:pre-wrap}
+.toast.error{background:#9b2c2c}
+footer{text-align:center;color:var(--title);font-weight:600;font-size:12px;padding:20px 0 8px}
+.menu-btn{display:none}.icon-btn,.ghost{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 12px}.ghost{font-size:12px}.ghost.danger{color:#d64545}.ghost.admin-open{background:#102a43;color:#fff;border-color:#102a43}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px;align-items:center}.meta{font-size:12px;color:var(--muted);margin-top:5px}.row .control{width:auto;flex:1;min-width:140px;padding:8px 10px}
+.search{margin:12px 0 12px}.notice{background:#fff4d6;color:#6b4e00;padding:12px 14px;border-radius:10px;margin-bottom:16px;font-size:13px}.linkbtn{border:0;background:none;color:var(--teal);padding:10px;width:100%;font-weight:600}
+@media(max-width:950px){.sidebar{width:225px}.main{padding:22px}.stats{grid-template-columns:repeat(2,1fr)}.grid-two{grid-template-columns:1fr}}
+@media(max-width:650px){.app{display:block}.sidebar{width:100%;position:static;height:auto;padding:15px}.side-brand{display:flex;justify-content:space-between;align-items:center;margin:0;border:0;padding-bottom:5px}.menu-btn{display:block;background:#ffffff18;color:#fff;border:0;border-radius:8px;padding:8px 13px;font-size:18px}.sidebar:not(.open) .nav-label,.sidebar:not(.open) .nav-list,.sidebar:not(.open) .side-bottom{display:none}.main{padding:16px}.topbar{align-items:flex-start;flex-direction:column}.form-grid{grid-template-columns:1fr}.field.full-width{grid-column:auto}}
+</style>
+</head>
+<body>
+
+<!-- AUTH SCREEN (ONE-TIME SIGNUP PER DEVICE, THEN LOGIN ONLY) -->
+<div id="loginScreen" class="hidden">
+  <div class="lang-top"><select id="languageSelect" aria-label="Language"><option value="en">English</option><option value="ar">العربية</option></select></div>
+  <div class="login-card">
+    <div class="brand-mark">🎓</div>
+    <h1 data-i18n="uniName"></h1>
+    <div class="tagline" data-i18n="portalTag"></div>
+
+    <!-- Tabs shown ONLY if this device hasn't created an account yet -->
+    <div class="auth-tabs" id="authTabs">
+      <button type="button" class="auth-tab active" id="tabLogin" data-i18n="loginTab"></button>
+      <button type="button" class="auth-tab" id="tabRegister" data-i18n="registerTab"></button>
+    </div>
+
+    <!-- Locked device notice shown after first signup -->
+    <div class="device-badge hidden" id="deviceLockedBadge" data-i18n="deviceLockedMsg"></div>
+
+    <!-- LOGIN VIEW -->
+    <div id="loginView">
+      <h2 data-i18n="welcomeBack"></h2>
+      <p class="hint" data-i18n="loginHint"></p>
+      <form id="loginForm">
+        <div class="field"><label for="loginEmail" data-i18n="universityEmail"></label><input id="loginEmail" type="email" required autocomplete="email" placeholder="student@iu.edu.eg"></div>
+        <div class="field"><label for="loginPassword" data-i18n="password"></label><input id="loginPassword" type="password" required autocomplete="current-password" placeholder="••••@sis••••"></div>
+        <button class="primary full" type="submit" data-i18n="login"></button>
+        <button class="linkbtn" type="button" id="forgotBtn" data-i18n="forgot"></button>
+      </form>
+    </div>
+
+    <!-- REGISTER VIEW (FIRST TIME ONLY PER DEVICE) -->
+    <div id="registerView" class="hidden">
+      <h2 data-i18n="createAccount"></h2>
+      <p class="hint" data-i18n="registerHint"></p>
+      <form id="registerForm">
+        <div class="field"><label for="regRole" data-i18n="accountType"></label>
+          <select id="regRole" required>
+            <option value="" data-i18n="chooseRole"></option>
+            <option value="student" data-i18n="roleStudent"></option>
+            <option value="doctor" data-i18n="roleFaculty"></option>
+          </select>
+        </div>
+        <div id="dynamicFields"></div>
+        <button class="primary full" type="submit" data-i18n="registerBtn"></button>
+      </form>
+    </div>
+
+    <!-- RESET PASSWORD VIEW -->
+    <div id="resetView" class="hidden">
+      <h2 data-i18n="newPassword"></h2>
+      <form id="resetForm"><div class="field"><label for="newPass" data-i18n="passwordMin"></label><input id="newPass" type="password" minlength="6" required></div><button class="primary full" type="submit" data-i18n="save"></button></form>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN PORTAL -->
+<div id="app" class="app hidden">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-brand"><div><strong data-i18n="uniName"></strong><span data-i18n="portalTag"></span></div><button class="menu-btn" id="menuBtn">☰</button></div>
+    <div class="nav-label" data-i18n="workspace"></div>
+    <nav class="nav-list">
+      <button class="nav-btn" data-page="home"><span class="ico">⌂</span><span data-i18n="home"></span></button>
+      <button class="nav-btn" data-page="dashboard"><span class="ico">⚡</span><span data-i18n="dashboard"></span></button>
+      <button class="nav-btn" data-page="courses"><span class="ico">📚</span><span data-i18n="myCourses"></span></button>
+      <button class="nav-btn" data-page="schedule"><span class="ico">▦</span><span data-i18n="schedule"></span></button>
+      <button class="nav-btn" data-page="materials"><span class="ico">▣</span><span data-i18n="materials"></span></button>
+      <button class="nav-btn" id="annToggle" aria-expanded="false"><span class="ico">▤</span><span data-i18n="announcements"></span><span style="margin-inline-start:auto">⌄</span></button>
+      <div class="nav-sub" id="annSub">
+        <button class="nav-btn" data-page="news"><span data-i18n="news"></span></button>
+        <button class="nav-btn" data-page="lost"><span data-i18n="lost"></span></button>
+        <button class="nav-btn" data-page="trips"><span data-i18n="trips"></span></button>
+        <button class="nav-btn" data-page="events"><span data-i18n="events"></span></button>
+      </div>
+      <button class="nav-btn" data-page="complaints"><span class="ico">✉</span><span data-i18n="complaints"></span></button>
+      <button class="nav-btn" data-page="profile"><span class="ico">☺</span><span data-i18n="profile"></span></button>
+      <button class="nav-btn hidden" data-page="users" id="usersNav"><span class="ico">⚙</span><span data-i18n="users"></span></button>
+    </nav>
+    <div class="side-bottom"><button class="logout" id="logoutBtn" data-i18n="logout"></button></div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar"><h2 id="pageHeading"></h2>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="refreshBtn">↻</button>
+        <button class="icon-btn" id="themeBtn">🌓</button>
+        <select id="appLanguageSelect" class="lang-app"><option value="en">English</option><option value="ar">العربية</option></select>
+        <div class="user-chip"><span class="avatar">👤</span><span id="userLabel"></span></div>
+      </div>
+    </div>
+
+    <!-- ADMIN IMPERSONATION BANNER -->
+    <div class="impersonate-bar hidden" id="impersonateBar">
+      <span id="impersonateText"></span>
+      <button type="button" id="exitImpersonateBtn" data-i18n="exitAccount"></button>
+    </div>
+
+    <div class="notice hidden" id="pendingNotice" data-i18n="pending"></div>
+
+    <!-- HOME -->
+    <section class="page" id="page-home">
+      <div class="hero"><h1 id="heroGreeting"></h1><p data-i18n="heroText"></p></div>
+      <div class="stats">
+        <div class="stat"><span class="symbol">▦</span><small data-i18n="yourGroup"></small><strong id="homeGroup">—</strong></div>
+        <div class="stat"><span class="symbol">📚</span><small data-i18n="myCourses"></small><strong id="courseCount">8</strong></div>
+        <div class="stat"><span class="symbol">⚡</span><small data-i18n="pendingAssignments"></small><strong id="assignCount">0</strong></div>
+        <div class="stat"><span class="symbol">◷</span><small data-i18n="todayClasses"></small><strong id="todayCount">—</strong></div>
+      </div>
+      <div class="grid-two">
+        <div class="panel"><h3 data-i18n="upcomingAssignments"></h3><div id="homeAssignments"></div></div>
+        <div class="panel"><h3 data-i18n="todayClasses"></h3><div id="homeToday"></div></div>
+      </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section class="page" id="page-dashboard">
+      <div class="panel">
+        <h3 data-i18n="timeline"></h3>
+        <div class="row" style="margin-bottom:14px">
+          <select id="assignFilterTime" class="control"><option value="all" data-i18n="allDates"></option><option value="7" data-i18n="next7Days"></option><option value="30" data-i18n="next30Days"></option></select>
+          <select id="assignFilterCourse" class="control"></select>
+          <input id="assignSearch" class="control" data-i18n-placeholder="search">
+        </div>
+        <div id="timelineList"></div>
+      </div>
+
+      <div class="panel" data-for="staff">
+        <h3 data-i18n="addAssignment"></h3>
+        <form id="assignmentForm" class="form-grid">
+          <div class="field"><label data-i18n="course"></label><select id="aCourse" name="course_code" required></select></div>
+          <div class="field"><label data-i18n="subject"></label><input name="title" required maxlength="150"></div>
+          <div class="field"><label data-i18n="dueDate"></label><input name="due_at" type="datetime-local" required></div>
+          <div class="field"><label data-i18n="group"></label><select name="group_no" class="group-options" data-all="1"></select></div>
+          <div class="field full-width"><label data-i18n="details"></label><textarea name="description" maxlength="3000"></textarea></div>
+          <div class="field full-width"><button class="primary" type="submit" data-i18n="publish"></button></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- MY COURSES -->
+    <section class="page" id="page-courses">
+      <div class="panel">
+        <h3 data-i18n="myCourses"></h3>
+        <div class="courses-grid" id="coursesGrid"></div>
+      </div>
+
+      <div class="panel">
+        <h3 id="gradesTableHeading" data-i18n="gradesOverview"></h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th data-i18n="course"></th><th data-i18n="grade"></th><th data-for="staff" data-i18n="adminAction"></th></tr></thead>
+            <tbody id="gradesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel" data-for="admin">
+        <h3 data-i18n="manageCourses"></h3>
+        <form id="courseForm" class="form-grid">
+          <div class="field"><label data-i18n="courseCode"></label><input name="code" placeholder="CS101" required></div>
+          <div class="field"><label data-i18n="courseName"></label><input name="title" required></div>
+          <div class="field"><label data-i18n="progressPct"></label><input name="progress" type="number" min="0" max="100" value="100"></div>
+          <div class="field"><label data-i18n="bannerColor"></label><input name="color" type="color" value="#173f5f"></div>
+          <div class="field full-width"><button class="primary" type="submit" data-i18n="save"></button></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- SCHEDULE -->
+    <section class="page" id="page-schedule">
+      <div class="panel"><h3 data-i18n="weeklySchedule"></h3>
+        <div class="field"><label for="groupView" data-i18n="group"></label><select id="groupView" class="group-options"></select></div>
+        <div class="table-wrap"><table><thead><tr><th data-i18n="day"></th><th data-i18n="subject"></th><th data-i18n="time"></th><th data-i18n="locationRoom"></th><th></th></tr></thead><tbody id="scheduleRows"></tbody></table></div>
+      </div>
+      <div class="panel" data-for="admin"><h3 data-i18n="addClass"></h3>
+        <form id="scheduleForm" class="form-grid">
+          <div class="field"><label data-i18n="group"></label><select name="group_no" class="group-options"></select></div>
+          <div class="field"><label data-i18n="day"></label><select id="sDay" name="day"></select></div>
+          <div class="field"><label data-i18n="subject"></label><input name="subject" required></div>
+          <div class="field"><label data-i18n="locationRoom"></label><input name="room" required></div>
+          <div class="field"><label data-i18n="start"></label><input name="start_time" type="time" required></div>
+          <div class="field"><label data-i18n="end"></label><input name="end_time" type="time" required></div>
+          <div class="field full-width"><button class="primary" type="submit" data-i18n="save"></button></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- MATERIALS -->
+    <section class="page" id="page-materials">
+      <div class="panel"><h3 data-i18n="materials"></h3><input class="control search" data-search="materials"><div id="list-materials"></div></div>
+      <div class="panel" data-for="staff"><h3 data-i18n="addMaterial"></h3>
+        <form id="materialForm" class="form-grid">
+          <div class="field"><label data-i18n="course"></label><select id="mCourse" name="course" required></select></div>
+          <div class="field"><label data-i18n="subject"></label><input name="title" required></div>
+          <div class="field"><label data-i18n="group"></label><select name="group_no" class="group-options" data-all="1"></select></div>
+          <div class="field"><label data-i18n="link"></label><input name="url" type="url" pattern="https://.+" required placeholder="https://"></div>
+          <div class="field full-width"><button class="primary" type="submit" data-i18n="publish"></button></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ANNOUNCEMENTS -->
+    <section class="page" id="page-news"><div class="panel"><h3 data-i18n="news"></h3><input class="control search" data-search="news"><div id="list-news"></div></div></section>
+    <section class="page" id="page-trips"><div class="panel"><h3 data-i18n="trips"></h3><input class="control search" data-search="trip"><div id="list-trip"></div></div></section>
+    <section class="page" id="page-events"><div class="panel"><h3 data-i18n="events"></h3><input class="control search" data-search="event"><div id="list-event"></div></div></section>
+    <div class="panel hidden" id="postPanel"><h3 data-i18n="addPost"></h3>
+      <form id="postForm" class="form-grid">
+        <div class="field"><label data-i18n="subject"></label><input name="title" required></div>
+        <div class="field"><label data-i18n="dateOpt"></label><input name="event_date" type="date"></div>
+        <div class="field full-width"><label data-i18n="details"></label><textarea name="body" required></textarea></div>
+        <div class="field full-width"><button class="primary" type="submit" data-i18n="publish"></button></div>
+      </form>
+    </div>
+
+    <!-- LOST & FOUND -->
+    <section class="page" id="page-lost">
+      <div class="panel"><h3 data-i18n="lostTitle"></h3>
+        <form id="lostForm" class="form-grid">
+          <div class="field"><label data-i18n="itemName"></label><input name="name" required></div>
+          <div class="field"><label data-i18n="noticeType"></label><select name="type"><option value="Lost" data-i18n="lostItem"></option><option value="Found" data-i18n="foundItem"></option></select></div>
+          <div class="field full-width"><label data-i18n="description"></label><textarea name="description" required></textarea></div>
+          <div class="field full-width"><button class="primary" type="submit" data-i18n="publish"></button></div>
+        </form>
+        <input class="control search" data-search="lost"><div id="list-lost"></div>
+      </div>
+    </section>
+
+    <!-- COMPLAINTS -->
+    <section class="page" id="page-complaints">
+      <div class="panel"><h3 data-i18n="complaintTitle"></h3>
+        <form id="complaintForm" class="form-grid">
+          <div class="field"><label data-i18n="subject"></label><input name="subject" required></div>
+          <div class="field"><label data-i18n="category"></label><select name="category"><option value="Academic" data-i18n="Academic"></option><option value="Administrative" data-i18n="Administrative"></option><option value="Technical" data-i18n="Technical"></option><option value="Suggestion" data-i18n="Suggestion"></option></select></div>
+          <div class="field full-width"><label data-i18n="details"></label><textarea name="details" required></textarea></div>
+          <div class="field full-width"><button class="primary" type="submit" data-i18n="submitRequest"></button></div>
+        </form>
+        <input class="control search" data-search="complaints"><div id="list-complaints"></div>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section class="page" id="page-profile">
+      <div class="panel"><h3 data-i18n="profile"></h3><div id="profileInfo" class="muted"></div>
+        <form id="profileForm"><div class="field"><label data-i18n="fullName"></label><input id="fullName" required></div><button class="primary" type="submit" data-i18n="save"></button></form>
+      </div>
+
+      <!-- ADMIN ONLY: CHANGE EMAIL -->
+      <div class="panel" data-for="admin">
+        <h3 data-i18n="changeAdminEmail"></h3>
+        <p class="muted" data-i18n="changeAdminEmailHint"></p>
+        <form id="emailForm">
+          <div class="field"><label data-i18n="newEmailLabel"></label><input id="newAdminEmail" type="email" required placeholder="admin@innovation-portal.com"></div>
+          <button class="primary" type="submit" data-i18n="save"></button>
+        </form>
+      </div>
+
+      <div class="panel"><h3 data-i18n="newPassword"></h3><form id="passForm"><div class="field"><label data-i18n="passwordMin"></label><input id="profPass" type="password" minlength="6" required></div><button class="primary" type="submit" data-i18n="save"></button></form></div>
+    </section>
+
+    <!-- USERS (ADMIN) -->
+    <section class="page" id="page-users">
+      <div class="panel">
+        <h3 data-i18n="users"></h3>
+        <input class="control search" data-search="users">
+        <div id="list-users"></div>
+      </div>
+    </section>
+    <footer id="footer"></footer>
+  </main>
+</div>
+
+<!-- MODAL -->
+<div id="modal" class="modal hidden" onclick="if(event.target===this)this.classList.add('hidden')">
+  <div class="modal-box" id="modalBody"></div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script>
+const SUPABASE_URL="https://uubkmennfvfukcjkpvam.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_qvpxQ4Y5u0A89pwHaq_ddg_xOGL0-R0";
+
+// Password must include @sis (case-insensitive)
+const validSisPass=p=>/@sis/i.test(String(p||""));
+
+// Device Registration Lock (1 account per device)
+const DEVICE_LOCK_KEY="tiu_device_registered_v1";
+function isDeviceLocked(){
+ try{
+  return localStorage.getItem(DEVICE_LOCK_KEY)==="1" || document.cookie.includes(DEVICE_LOCK_KEY+"=1");
+ }catch{return false}
+}
+function lockDevice(){
+ try{
+  localStorage.setItem(DEVICE_LOCK_KEY,"1");
+  document.cookie=DEVICE_LOCK_KEY+"=1; max-age=315360000; path=/; SameSite=Lax";
+ }catch{}
+}
+
+const COURSE_HUB_URLS={
+ BS100:"https://bs116interactivelearninghubdbfixed.vercel.app/",
+ BS116:"https://bs116interactivelearninghubdbfixed.vercel.app/",
+ UR113:"https://ur113-entrepreneurship-innovation.vercel.app/",
+ UR112:"https://ur112-interactive-book.vercel.app/",
+ UR111:"https://ur111minilmssupabaseconfigured.vercel.app/#home",
+ CF117:"https://cf117interactivelearninghubfinal.vercel.app/"
+};
+
+const DEFAULT_COURSES=[
+  {id:"c1",code:"BS100",title:"Mathematics (0)",progress:100,color:"#1e3a5f",url:COURSE_HUB_URLS.BS100},
+  {id:"c2",code:"BS116",title:"Mathematics (1): Calculus for Computing Sciences",progress:100,color:"#155e75",url:COURSE_HUB_URLS.BS116},
+  {id:"c3",code:"UR112",title:"Introduction to Computers",progress:100,color:"#0f766e",url:COURSE_HUB_URLS.UR112},
+  {id:"c4",code:"BS113",title:"English Language (1)",progress:100,color:"#14532d",url:""},
+  {id:"c5",code:"CF117",title:"Introduction to Programming",progress:100,color:"#312e81",url:COURSE_HUB_URLS.CF117},
+  {id:"c6",code:"UR113",title:"Entrepreneurship and Innovation",progress:100,color:"#7c2d12",url:COURSE_HUB_URLS.UR113},
+  {id:"c7",code:"UR111",title:"Human Rights",progress:100,color:"#581c87",url:COURSE_HUB_URLS.UR111},
+  {id:"c8",code:"BS114",title:"Physics and Electronics",progress:100,color:"#1e40af",url:""}
+];
+
+const T={
+  uniName:["The Innovation University","جامعة الابتكار"],portalTag:["Student & staff portal","بوابة الطلاب وهيئة التدريس"],
+  loginTab:["Log in","تسجيل الدخول"],login:["Log in","تسجيل الدخول"],
+  registerTab:["Sign up (1st time only)","إنشاء حساب (لأول مرة فقط)"],
+  welcomeBack:["Portal Sign In","تسجيل الدخول للبوابة"],
+  loginHint:["Enter your university email (@iu.edu.eg) and password containing @sis.","أدخل إيميلك الجامعي (@iu.edu.eg) وكلمة مرور تحتوي على @sis"],
+  createAccount:["Create Your Account","إنشاء حسابك الجامعي"],
+  registerHint:["Each device can register ONE account only. After registration, only Log in will be available.","كل جهاز مسموح له بإنشاء حساب واحد فقط لأول مرة، وبعدها يظهر تسجيل الدخول فقط."],
+  deviceLockedMsg:["🔒 Device registered: Sign up is disabled on this device. Please log in.","🔒 تم تسجيل حساب مسبقاً على هذا الجهاز. متاح تسجيل الدخول فقط."],
+  deviceAlreadyRegistered:["This device has already been used to create an account. Please log in.","هذا الجهاز تم استخدامه لإنشاء حساب بالفعل. يرجى تسجيل الدخول."],
+  registerBtn:["Create account","إنشاء الحساب"],
+  accountType:["Account type","نوع الحساب"],chooseRole:["Choose account type","اختار نوع الحساب"],
+  firstName:["First name","الاسم الأول"],lastName:["Last name","الاسم الأخير"],universityId:["University ID","الكود الجامعي"],
+  password:["Password","كلمة المرور"],passwordMin:["Password (min 6 chars, must include @sis)","كلمة المرور (6 أحرف على الأقل وتحتوي على @sis)"],
+  roleStudent:["Student","طالب"],roleFaculty:["Teaching Staff","هيئة التدريس"],roleDoctor:["Teaching Staff","هيئة التدريس"],roleAssistant:["Teaching Staff","هيئة التدريس"],roleAdmin:["Admin","مدير"],
+  forgot:["Forgot password?","نسيت كلمة المرور؟"],resetSent:["Reset link sent if email exists.","تم إرسال رابط استعادة كلمة المرور."],
+  enterEmail:["Enter a valid email first.","اكتب إيميل صحيح الأول."],
+  badDomain:["Student email must end with @iu.edu.eg","إيميل الطالب لازم ينتهي بـ @iu.edu.eg"],
+  badPassSis:["Password must contain @sis","كلمة المرور لازم تحتوي على @sis"],
+  checkEmail:["Account created & device locked! Check your email to confirm, then log in.","تم إنشاء الحساب وقفل التسجيل على هذا الجهاز! أكد إيميلك وسجّل دخول."],
+  registerSuccess:["Account created & device locked!","تم إنشاء الحساب وقفل التسجيل على هذا الجهاز!"],
+  newPassword:["Change password","تغيير كلمة المرور"],
+  changeAdminEmail:["Change Admin Email (Admin Only)","تغيير إيميل الأدمن (للأدمن فقط)"],
+  changeAdminEmailHint:["Update your admin login email address anytime.","تقدر تغير إيميل حساب الأدمن الخاص بيك في أي وقت."],
+  newEmailLabel:["New Email Address","الإيميل الجديد"],
+  emailUpdated:["Email updated! Check your new inbox if confirmation is enabled.","تم تحديث الإيميل بنجاح!"],
+  workspace:["Workspace","القائمة الرئيسية"],
+  home:["Home","الرئيسية"],dashboard:["Dashboard","الداش بورد والأساينمنتات"],myCourses:["My Courses","المواد الدراسية"],
+  complaints:["Complaints","الشكاوى"],schedule:["Schedule","الجدول"],announcements:["Announcements","الإعلانات"],
+  news:["News","الأخبار"],lost:["Lost & Found","المفقودات"],trips:["Trips","الرحلات"],events:["Events","الإيفنتات"],
+  materials:["Study materials","الملفات الدراسية"],profile:["My profile","حسابي"],users:["Manage users","إدارة المستخدمين"],logout:["Log out","تسجيل الخروج"],
+  heroText:["Access your assignments, courses, timetable, and university updates.","تابع الأساينمنتات وموادك الدراسية وجدولك وإعلانات الجامعة في مكان واحد."],
+  yourGroup:["Your group","الجروب بتاعك"],pendingAssignments:["Assignments","الأساينمنتات"],todayClasses:["Today's classes","محاضرات النهارده"],
+  upcomingAssignments:["Upcoming Assignments","الأساينمنتات القادمة"],timeline:["Timeline & Assignments","الجدول الزمني للأساينمنتات"],
+  allDates:["All dates","كل التواريخ"],next7Days:["Next 7 days","الـ 7 أيام القادمة"],next30Days:["Next 30 days","الـ 30 يوم القادمة"],
+  addAssignment:["Add Assignment (Broadcasts to Students)","إضافة أساينمنت جديد (ينزل لكل الطلاب)"],dueDate:["Due date","آخر موعد للتسليم"],
+  addSubmission:["Add / Edit Submission","تسليم الأساينمنت"],done:["Done ✓","تم التسليم ✓"],
+  submissionUrl:["Solution Link (Drive / PDF / GitHub)","رابط الحل (Drive / PDF / GitHub)"],notes:["Notes","ملاحظات"],
+  gradesOverview:["Courses & Grades","جدول المواد والدرجات"],grade:["Grade","الدرجة"],adminAction:["Edit Grade (Admin)","تعديل الدرجة (أدمن)"],
+  manageCourses:["Add / Manage Courses (Admin)","إضافة / إدارة المواد (أدمن)"],courseCode:["Course Code","كود المادة"],
+  courseName:["Course Title","اسم المادة"],progressPct:["Completion %","نسبة الإنجاز %"],bannerColor:["Card Color","لون الكارت"],
+  openCourse:["Open / Manage Course","فتح وإدارة المادة"],courseHubLink:["Course Hub Link","لينك المادة"],weeklySchedule:["Weekly timetable","الجدول الأسبوعي"],group:["Group","الجروب"],
+  allGroups:["All groups (Everyone)","كل الجروبات (الكل)"],day:["Day","اليوم"],time:["Time","الوقت"],locationRoom:["Location / Room","المكان / القاعة"],
+  addClass:["Add a class","إضافة محاضرة"],start:["Starts","البداية"],end:["Ends","النهاية"],
+  noSchedule:["No classes added yet.","لسه مفيش محاضرات مضافة."],noToday:["No classes today.","مفيش محاضرات النهارده."],
+  lostTitle:["Lost & Found","المفقودات والموجودات"],itemName:["Item name","اسم الحاجة"],noticeType:["Notice type","نوع الإعلان"],
+  lostItem:["I lost an item","حاجة ضاعت مني"],foundItem:["I found an item","لقيت حاجة"],Lost:["Lost","ضايع"],Found:["Found","موجود"],
+  description:["Description","الوصف"],publish:["Publish","نشر"],addPost:["New announcement","إعلان جديد"],dateOpt:["Date (optional)","التاريخ (اختياري)"],
+  addMaterial:["Add Lecture / Study Material","إضافة محاضرة أو ملف دراسي"],course:["Course","المادة"],link:["Link (https://)","الرابط (https://)"],open:["Open","فتح"],
+  fullName:["Full name","الاسم بالكامل"],universityEmail:["Email","الإيميل"],
+  save:["Save","حفظ"],saved:["Saved.","تم الحفظ."],delete:["Delete","حذف"],confirmDelete:["Delete this item?","تأكيد الحذف؟"],
+  complaintTitle:["Complaints & suggestions","الشكاوى والمقترحات"],subject:["Title / Subject","العنوان / المادة"],
+  category:["Category","التصنيف"],Academic:["Academic","أكاديمي"],Administrative:["Administrative","إداري"],Technical:["Technical","تقني"],Suggestion:["Suggestion","اقتراح"],
+  details:["Details","التفاصيل"],submitRequest:["Submit request","إرسال الطلب"],
+  new:["New","جديد"],in_progress:["In progress","جاري العمل"],resolved:["Resolved","تم الحل"],reply:["University reply","رد الجامعة"],
+  approve:["Approve","موافقة"],revoke:["Remove approval","إلغاء الموافقة"],approved:["Approved","مفعّل"],waiting:["Waiting for approval","في انتظار الموافقة"],
+  pending:["Your staff account is waiting for admin approval.","حسابك في انتظار موافقة الإدارة."],
+  empty:["Nothing here yet.","لسه مفيش حاجة هنا."],search:["Search…","بحث…"],loading:["Please wait...","جاري التحميل..."],
+  loginSuccess:["Welcome back!","أهلاً بيك!"],
+  badLogin:["Invalid email or password.","الإيميل أو كلمة المرور غير صحيحة."],failed:["Error","حصلت مشكلة"],required:["Fill all required fields.","املأ كل الخانات المطلوبة."],
+  openAccount:["Open & Control Account","فتح الحساب والتحكم"],exitAccount:["Return to Admin Account","العودة لحساب الأدمن"],
+  controlling:["Controlling Account: ","أنت تتحكم الآن في حساب: "],
+  editCourseSettings:["Edit Course Info (Admin)","تعديل بيانات المادة (أدمن)"],
+  addLectureHere:["+ Add Lecture / Material to this Course","+ إضافة محاضرة / ملف لهذه المادة"],
+  addAssignHere:["+ Add Assignment to this Course (All Students)","+ إضافة أساينمنت لهذه المادة (لكل الطلاب)"],
+  lecturesList:["Lectures & Materials","المحاضرات والملفات الدراسية"],
+  close:["Close","إغلاق"]
+};
+
+const DAYS=[["Sunday","الأحد"],["Monday","الاثنين"],["Tuesday","الثلاثاء"],["Wednesday","الأربعاء"],["Thursday","الخميس"],["Friday","الجمعة"],["Saturday","السبت"]];
+const BUILTIN_SCHEDULES=[
+ // Group 1 (1.jpg)
+ {id:"g1-sat-1",group_no:1,day:6,start_time:"10:40:00",end_time:"12:20:00",subject:"CF117 - Introduction to Programming LAB",room:"B0.1"},
+ {id:"g1-sat-2",group_no:1,day:6,start_time:"12:30:00",end_time:"14:05:00",subject:"BS114 - LAB: Physics & Electronics",room:"B3.1"},
+ {id:"g1-sun-1",group_no:1,day:0,start_time:"09:00:00",end_time:"10:35:00",subject:"BS113 - English Language (1)",room:"ONLINE"},
+ {id:"g1-sun-2",group_no:1,day:0,start_time:"10:40:00",end_time:"11:25:00",subject:"UR113 - Entrepreneurship and Innovation",room:"ONLINE"},
+ {id:"g1-sun-3",group_no:1,day:0,start_time:"11:35:00",end_time:"12:20:00",subject:"UR111 - Human Rights",room:"ONLINE"},
+ {id:"g1-wed-1",group_no:1,day:3,start_time:"09:00:00",end_time:"10:35:00",subject:"UR112 - Introduction to Computers",room:"HALL A 1.1"},
+ {id:"g1-thu-1",group_no:1,day:4,start_time:"09:00:00",end_time:"10:35:00",subject:"CF117 - Introduction to Programming",room:"HALL A 0.1"},
+ {id:"g1-thu-4",group_no:1,day:4,start_time:"12:30:00",end_time:"14:05:00",subject:"BS114 - Physics & Electronics",room:"HALL A 2.1"},
+ {id:"g1-thu-5",group_no:1,day:4,start_time:"14:10:00",end_time:"15:45:00",subject:"BS116 - Mathematics (1)",room:"HALL A1.1"},
+
+ // Group 2 (2.jpeg)
+ {id:"g2-sat-1",group_no:2,day:6,start_time:"10:40:00",end_time:"12:20:00",subject:"CF117 - Introduction to Programming LAB",room:"B1.1"},
+ {id:"g2-sat-2",group_no:2,day:6,start_time:"12:30:00",end_time:"14:05:00",subject:"BS114 - LAB: Physics & Electronics",room:"Physics lab 2"},
+ {id:"g2-sat-3",group_no:2,day:6,start_time:"14:10:00",end_time:"14:55:00",subject:"UR112 - LAB: Introduction to Computers",room:"B0.2"},
+ {id:"g2-sat-4",group_no:2,day:6,start_time:"15:00:00",end_time:"15:45:00",subject:"UR112 - TU: Introduction to Computers",room:"B0.2"},
+ {id:"g2-sun-1",group_no:2,day:0,start_time:"09:00:00",end_time:"10:35:00",subject:"BS113 - TUT: English Language (1)",room:"ONLINE"},
+ {id:"g2-sun-2",group_no:2,day:0,start_time:"10:40:00",end_time:"11:25:00",subject:"UR113 - LEC: Entrepreneurship and Innovation",room:"ONLINE"},
+ {id:"g2-sun-3",group_no:2,day:0,start_time:"11:35:00",end_time:"12:20:00",subject:"UR111 - LEC: Human Rights",room:"ONLINE"},
+ {id:"g2-mon-1",group_no:2,day:1,start_time:"09:00:00",end_time:"10:35:00",subject:"BS113 - LEC: English (1)",room:"ONLINE"},
+ {id:"g2-wed-1",group_no:2,day:3,start_time:"09:00:00",end_time:"10:35:00",subject:"UR112 - LEC: Introduction to Computers",room:"HALL A 1.1"},
+ {id:"g2-thu-1",group_no:2,day:4,start_time:"09:00:00",end_time:"10:35:00",subject:"CF117 - LEC: Introduction to Programming",room:"HALL A 0.1"},
+ {id:"g2-thu-2",group_no:2,day:4,start_time:"10:40:00",end_time:"12:20:00",subject:"BS116 - TU: Mathematics (1): Calculus for Computing Sciences",room:"B.Class room 3"},
+ {id:"g2-thu-3",group_no:2,day:4,start_time:"12:30:00",end_time:"14:05:00",subject:"BS114 - LEC: Physics & Electronics",room:"HALL A 2.1"},
+ {id:"g2-thu-4",group_no:2,day:4,start_time:"14:10:00",end_time:"15:45:00",subject:"BS116 - LEC: Mathematics (1): Calculus for Computing Sciences",room:"HALL A1.1"},
+
+ // Group 3 (3.jpg)
+ {id:"g3-sat-1",group_no:3,day:6,start_time:"10:40:00",end_time:"12:20:00",subject:"BS114 - LAB: Physics & Electronics",room:"B3.1"},
+ {id:"g3-sat-2",group_no:3,day:6,start_time:"12:30:00",end_time:"13:15:00",subject:"UR112 - LAB: Introduction to Computers",room:"B0.2"},
+ {id:"g3-sat-3",group_no:3,day:6,start_time:"13:20:00",end_time:"14:05:00",subject:"UR112 - TU: Introduction to Computers",room:"B0.2"},
+ {id:"g3-sun-1",group_no:3,day:0,start_time:"09:00:00",end_time:"09:45:00",subject:"BS113 - TUT: English Language (1)",room:"ONLINE"},
+ {id:"g3-sun-2",group_no:3,day:0,start_time:"10:40:00",end_time:"11:25:00",subject:"UR113 - LEC: Entrepreneurship and Innovation",room:"ONLINE"},
+ {id:"g3-mon-1",group_no:3,day:1,start_time:"09:00:00",end_time:"09:45:00",subject:"BS113 - LEC: English (1)",room:"ONLINE"},
+ {id:"g3-mon-2",group_no:3,day:1,start_time:"10:40:00",end_time:"11:25:00",subject:"UR111 - LEC: Human Rights",room:"ONLINE"},
+ {id:"g3-wed-1",group_no:3,day:3,start_time:"09:00:00",end_time:"10:35:00",subject:"UR112 - LEC: Introduction to Computers",room:"HALL A 1.1"},
+ {id:"g3-wed-2",group_no:3,day:3,start_time:"14:10:00",end_time:"14:55:00",subject:"CF117 - Introduction to Programming LAB",room:"B0.1"},
+ {id:"g3-thu-1",group_no:3,day:4,start_time:"09:00:00",end_time:"10:35:00",subject:"CF117 - LEC: Introduction to Programming",room:"HALL A 0.1"},
+ {id:"g3-thu-2",group_no:3,day:4,start_time:"10:40:00",end_time:"12:20:00",subject:"BS116 - TU: Mathematics (1): Calculus for Computing Sciences",room:"B.Class room 1"},
+ {id:"g3-thu-3",group_no:3,day:4,start_time:"12:30:00",end_time:"14:05:00",subject:"BS114 - LEC: Physics & Electronics",room:"HALL A 2.1"},
+ {id:"g3-thu-4",group_no:3,day:4,start_time:"14:10:00",end_time:"15:45:00",subject:"BS116 - LEC: Mathematics (1): Calculus for Computing Sciences",room:"HALL A1.1"},
+
+ // Group 4 (4.jpeg)
+ {id:"g4-sat-1",group_no:4,day:6,start_time:"10:40:00",end_time:"12:20:00",subject:"BS114 - LAB: Physics & Electronics",room:"Physics lab 2"},
+ {id:"g4-sat-2",group_no:4,day:6,start_time:"14:10:00",end_time:"15:45:00",subject:"BS116 - TU: Mathematics (1): Calculus for Computing Sciences",room:"Hall A1.1"},
+ {id:"g4-sun-1",group_no:4,day:0,start_time:"09:00:00",end_time:"10:35:00",subject:"BS113 - TUT: English Language (1)",room:"ONLINE"},
+ {id:"g4-sun-2",group_no:4,day:0,start_time:"10:40:00",end_time:"11:25:00",subject:"UR113 - LEC: Entrepreneurship and Innovation",room:"ONLINE"},
+ {id:"g4-sun-3",group_no:4,day:0,start_time:"11:35:00",end_time:"12:20:00",subject:"UR111 - LEC: Human Rights",room:"ONLINE"},
+ {id:"g4-mon-1",group_no:4,day:1,start_time:"09:00:00",end_time:"10:35:00",subject:"BS113 - LEC: English (1)",room:"ONLINE"},
+ {id:"g4-wed-1",group_no:4,day:3,start_time:"09:00:00",end_time:"10:35:00",subject:"UR112 - LEC: Introduction to Computers",room:"HALL A 1.1"},
+ {id:"g4-wed-2",group_no:4,day:3,start_time:"12:30:00",end_time:"14:05:00",subject:"CF117 - Introduction to Programming LAB",room:"B0.1"},
+ {id:"g4-thu-1",group_no:4,day:4,start_time:"09:00:00",end_time:"10:35:00",subject:"CF117 - LEC: Introduction to Programming",room:"HALL A 0.1"},
+ {id:"g4-thu-2",group_no:4,day:4,start_time:"10:40:00",end_time:"11:25:00",subject:"UR112 - LAB: Introduction to Computers",room:"B1.1"},
+ {id:"g4-thu-3",group_no:4,day:4,start_time:"11:35:00",end_time:"12:20:00",subject:"UR112 - TU: Introduction to Computers",room:"B1.1"},
+ {id:"g4-thu-4",group_no:4,day:4,start_time:"12:30:00",end_time:"14:05:00",subject:"BS114 - LEC: Physics & Electronics",room:"HALL A 2.1"},
+ {id:"g4-thu-5",group_no:4,day:4,start_time:"14:10:00",end_time:"15:45:00",subject:"BS116 - LEC: Mathematics (1): Calculus for Computing Sciences",room:"HALL A1.1"},
+
+ // Group 5 (5.jpeg)
+ {id:"g5-sat-1",group_no:5,day:6,start_time:"09:00:00",end_time:"10:35:00",subject:"BS114 - LAB: Physics & Electronics",room:"B3.1"},
+ {id:"g5-sat-2",group_no:5,day:6,start_time:"11:35:00",end_time:"12:20:00",subject:"BS100 - LEC: Mathematics (0)",room:"HALL A2.1"},
+ {id:"g5-sun-1",group_no:5,day:0,start_time:"09:00:00",end_time:"10:35:00",subject:"BS113 - TUT: English Language (1)",room:"ONLINE"},
+ {id:"g5-sun-2",group_no:5,day:0,start_time:"10:40:00",end_time:"11:25:00",subject:"UR113 - LEC: Entrepreneurship and Innovation",room:"ONLINE"},
+ {id:"g5-sun-3",group_no:5,day:0,start_time:"11:35:00",end_time:"12:20:00",subject:"UR111 - LEC: Human Rights",room:"ONLINE"},
+ {id:"g5-mon-1",group_no:5,day:1,start_time:"09:00:00",end_time:"10:35:00",subject:"BS113 - LEC: English (1)",room:"ONLINE"},
+ {id:"g5-wed-1",group_no:5,day:3,start_time:"09:00:00",end_time:"10:35:00",subject:"BS116 - TU: Mathematics (1): Calculus for Computing Sciences",room:"HALL A 2.1"},
+ {id:"g5-wed-2",group_no:5,day:3,start_time:"10:40:00",end_time:"12:20:00",subject:"CF117 - LEC: Introduction to Programming",room:"HALL A 0.1"},
+ {id:"g5-wed-3",group_no:5,day:3,start_time:"12:30:00",end_time:"14:05:00",subject:"CF117 - Introduction to Programming LAB",room:"B1.1"},
+ {id:"g5-wed-4",group_no:5,day:3,start_time:"14:10:00",end_time:"14:55:00",subject:"UR112 - LEC: Introduction to Computers",room:"HALL A 1.1"},
+ {id:"g5-thu-1",group_no:5,day:4,start_time:"09:00:00",end_time:"09:45:00",subject:"UR112 - LAB: Introduction to Computers",room:"B0.1"},
+ {id:"g5-thu-2",group_no:5,day:4,start_time:"09:50:00",end_time:"10:35:00",subject:"UR112 - TU: Introduction to Computers",room:"B0.1"},
+ {id:"g5-thu-3",group_no:5,day:4,start_time:"10:40:00",end_time:"12:20:00",subject:"BS100 - TUT: Mathematics (0)",room:"HALL A0.1"},
+ {id:"g5-thu-4",group_no:5,day:4,start_time:"12:30:00",end_time:"14:05:00",subject:"BS116 - LEC: Mathematics (1): Calculus for Computing Sciences",room:"HALL A1.1"},
+ {id:"g5-thu-5",group_no:5,day:4,start_time:"14:10:00",end_time:"15:45:00",subject:"BS114 - LEC: Physics & Electronics",room:"HALL A 2.1"},
+
+ // Group 6 (6.jpeg)
+ {id:"g6-sat-1",group_no:6,day:6,start_time:"09:00:00",end_time:"10:35:00",subject:"BS114 - LAB: Physics & Electronics",room:"Physics lab 2"},
+ {id:"g6-sat-2",group_no:6,day:6,start_time:"11:35:00",end_time:"12:20:00",subject:"BS100 - LEC: Mathematics (0)",room:"HALL A2.1"},
+ {id:"g6-sat-3",group_no:6,day:6,start_time:"12:30:00",end_time:"14:05:00",subject:"CF117 - Introduction to Programming LAB",room:"B1.1"},
+ {id:"g6-sun-1",group_no:6,day:0,start_time:"10:40:00",end_time:"11:25:00",subject:"UR113 - LEC: Entrepreneurship and Innovation",room:"ONLINE"},
+ {id:"g6-sun-2",group_no:6,day:0,start_time:"11:35:00",end_time:"12:20:00",subject:"UR111 - LEC: Human Rights",room:"ONLINE"},
+ {id:"g6-sun-3",group_no:6,day:0,start_time:"12:30:00",end_time:"14:05:00",subject:"BS113 - TUT: English Language (1)",room:"ONLINE"},
+ {id:"g6-mon-1",group_no:6,day:1,start_time:"09:00:00",end_time:"10:35:00",subject:"BS113 - LEC: English (1)",room:"ONLINE"},
+ {id:"g6-wed-1",group_no:6,day:3,start_time:"09:00:00",end_time:"09:45:00",subject:"UR112 - LAB: Introduction to Computers",room:"B1.2"},
+ {id:"g6-wed-2",group_no:6,day:3,start_time:"09:50:00",end_time:"10:35:00",subject:"UR112 - TU: Introduction to Computers",room:"B1.2"},
+ {id:"g6-wed-3",group_no:6,day:3,start_time:"10:40:00",end_time:"12:20:00",subject:"CF117 - LEC: Introduction to Programming",room:"HALL A 0.1"},
+ {id:"g6-wed-4",group_no:6,day:3,start_time:"14:10:00",end_time:"15:45:00",subject:"UR112 - LEC: Introduction to Computers",room:"HALL A 1.1"},
+ {id:"g6-thu-1",group_no:6,day:4,start_time:"09:00:00",end_time:"10:35:00",subject:"BS116 - TU: Mathematics (1): Calculus for Computing Sciences",room:"B.Class room 3"},
+ {id:"g6-thu-2",group_no:6,day:4,start_time:"10:40:00",end_time:"12:20:00",subject:"BS100 - TUT: Mathematics (0)",room:"HALL A0.1"},
+ {id:"g6-thu-3",group_no:6,day:4,start_time:"12:30:00",end_time:"14:05:00",subject:"BS116 - LEC: Mathematics (1): Calculus for Computing Sciences",room:"HALL A1.1"},
+ {id:"g6-thu-4",group_no:6,day:4,start_time:"14:10:00",end_time:"15:45:00",subject:"BS114 - LEC: Physics & Electronics",room:"HALL A 2.1"},
+
+ // Group 7 (7.jpeg)
+ {id:"g7-sat-1",group_no:7,day:6,start_time:"09:00:00",end_time:"10:35:00",subject:"CF117 - Introduction to Programming LAB",room:"B0.1"},
+ {id:"g7-sat-2",group_no:7,day:6,start_time:"11:35:00",end_time:"12:20:00",subject:"BS100 - LEC: Mathematics (0)",room:"HALL A2.1"},
+ {id:"g7-sat-3",group_no:7,day:6,start_time:"12:30:00",end_time:"14:05:00",subject:"BS116 - TU: Mathematics (1): Calculus for Computing Sciences",room:"Hall A0.1"},
+ {id:"g7-sat-4",group_no:7,day:6,start_time:"14:10:00",end_time:"15:45:00",subject:"BS114 - LAB: Physics & Electronics",room:"B3.1"},
+ {id:"g7-sun-1",group_no:7,day:0,start_time:"10:40:00",end_time:"11:25:00",subject:"UR113 - LEC: Entrepreneurship and Innovation",room:"ONLINE"},
+ {id:"g7-sun-2",group_no:7,day:0,start_time:"11:35:00",end_time:"12:20:00",subject:"UR111 - LEC: Human Rights",room:"ONLINE"},
+ {id:"g7-sun-3",group_no:7,day:0,start_time:"12:30:00",end_time:"14:05:00",subject:"BS113 - TUT: English Language (1)",room:"ONLINE"},
+ {id:"g7-mon-1",group_no:7,day:1,start_time:"09:00:00",end_time:"10:35:00",subject:"BS113 - LEC: English (1)",room:"ONLINE"},
+ {id:"g7-wed-1",group_no:7,day:3,start_time:"10:40:00",end_time:"12:20:00",subject:"CF117 - LEC: Introduction to Programming",room:"HALL A 0.1"},
+ {id:"g7-wed-2",group_no:7,day:3,start_time:"12:30:00",end_time:"13:15:00",subject:"UR112 - LAB: Introduction to Computers",room:"B1.2"},
+ {id:"g7-wed-3",group_no:7,day:3,start_time:"13:20:00",end_time:"14:05:00",subject:"UR112 - TU: Introduction to Computers",room:"B1.2"},
+ {id:"g7-wed-4",group_no:7,day:3,start_time:"14:10:00",end_time:"14:55:00",subject:"UR112 - LEC: Introduction to Computers",room:"HALL A 1.1"},
+ {id:"g7-thu-1",group_no:7,day:4,start_time:"10:40:00",end_time:"12:20:00",subject:"BS100 - TUT: Mathematics (0)",room:"HALL A0.1"},
+ {id:"g7-thu-2",group_no:7,day:4,start_time:"12:30:00",end_time:"14:05:00",subject:"BS116 - LEC: Mathematics (1): Calculus for Computing Sciences",room:"HALL A1.1"},
+ {id:"g7-thu-3",group_no:7,day:4,start_time:"14:10:00",end_time:"15:45:00",subject:"BS114 - LEC: Physics & Electronics",room:"HALL A 2.1"},
+
+ // Group 8 (8.jpeg)
+ {id:"g8-sat-1",group_no:8,day:6,start_time:"09:00:00",end_time:"10:35:00",subject:"CF117 - Introduction to Programming LAB",room:"B1.1"},
+ {id:"g8-sat-2",group_no:8,day:6,start_time:"11:35:00",end_time:"12:20:00",subject:"BS100 - LEC: Mathematics (0)",room:"HALL A2.1"},
+ {id:"g8-sat-3",group_no:8,day:6,start_time:"12:30:00",end_time:"14:05:00",subject:"BS116 - TU: Mathematics (1): Calculus for Computing Sciences",room:"Hall A1.1"},
+ {id:"g8-sat-4",group_no:8,day:6,start_time:"14:10:00",end_time:"15:45:00",subject:"BS114 - LAB: Physics & Electronics",room:"Physics lab 2"},
+ {id:"g8-sun-1",group_no:8,day:0,start_time:"10:40:00",end_time:"11:25:00",subject:"UR113 - LEC: Entrepreneurship and Innovation",room:"ONLINE"},
+ {id:"g8-sun-2",group_no:8,day:0,start_time:"11:35:00",end_time:"12:20:00",subject:"UR111 - LEC: Human Rights",room:"ONLINE"},
+ {id:"g8-sun-3",group_no:8,day:0,start_time:"12:30:00",end_time:"14:05:00",subject:"BS113 - TUT: English Language (1)",room:"ONLINE"},
+ {id:"g8-mon-1",group_no:8,day:1,start_time:"09:00:00",end_time:"10:35:00",subject:"BS113 - LEC: English (1)",room:"ONLINE"},
+ {id:"g8-wed-1",group_no:8,day:3,start_time:"10:40:00",end_time:"12:20:00",subject:"CF117 - LEC: Introduction to Programming",room:"HALL A 0.1"},
+ {id:"g8-wed-2",group_no:8,day:3,start_time:"14:10:00",end_time:"14:55:00",subject:"UR112 - LEC: Introduction to Computers",room:"HALL A 1.1"},
+ {id:"g8-thu-1",group_no:8,day:4,start_time:"09:00:00",end_time:"09:45:00",subject:"UR112 - LAB: Introduction to Computers",room:"B1.1"},
+ {id:"g8-thu-2",group_no:8,day:4,start_time:"09:50:00",end_time:"10:35:00",subject:"UR112 - TU: Introduction to Computers",room:"B1.1"},
+ {id:"g8-thu-3",group_no:8,day:4,start_time:"10:40:00",end_time:"12:20:00",subject:"BS100 - TUT: Mathematics (0)",room:"HALL A0.1"},
+ {id:"g8-thu-4",group_no:8,day:4,start_time:"12:30:00",end_time:"14:05:00",subject:"BS116 - LEC: Mathematics (1): Calculus for Computing Sciences",room:"HALL A1.1"},
+ {id:"g8-thu-5",group_no:8,day:4,start_time:"14:10:00",end_time:"15:45:00",subject:"BS114 - LEC: Physics & Electronics",room:"HALL A 2.1"},
+
+ // Group 9 (9.jpeg)
+ {id:"g9-sat-1",group_no:9,day:6,start_time:"09:00:00",end_time:"10:35:00",subject:"BS116 - TU: Mathematics (1): Calculus for Computing Sciences",room:"Hall A0.1"},
+ {id:"g9-sat-2",group_no:9,day:6,start_time:"10:40:00",end_time:"12:20:00",subject:"CF117 - Introduction to Programming LAB",room:"B1.2"},
+ {id:"g9-sat-3",group_no:9,day:6,start_time:"12:30:00",end_time:"14:05:00",subject:"BS116 - LEC: Mathematics (1): Calculus for Computing Sciences",room:"HALL A2.1"},
+ {id:"g9-sun-1",group_no:9,day:0,start_time:"10:40:00",end_time:"11:25:00",subject:"UR113 - LEC: Entrepreneurship and Innovation",room:"ONLINE"},
+ {id:"g9-sun-2",group_no:9,day:0,start_time:"11:35:00",end_time:"12:20:00",subject:"UR111 - LEC: Human Rights",room:"ONLINE"},
+ {id:"g9-sun-3",group_no:9,day:0,start_time:"12:30:00",end_time:"14:05:00",subject:"BS113 - TUT: English Language (1)",room:"ONLINE"},
+ {id:"g9-mon-1",group_no:9,day:1,start_time:"09:00:00",end_time:"10:35:00",subject:"BS113 - LEC: English (1)",room:"ONLINE"},
+ {id:"g9-wed-1",group_no:9,day:3,start_time:"12:30:00",end_time:"14:05:00",subject:"UR112 - LEC: Introduction to Computers",room:"HALL A 1.1"},
+ {id:"g9-thu-1",group_no:9,day:4,start_time:"09:00:00",end_time:"10:35:00",subject:"BS114 - LEC: Physics & Electronics",room:"HALL A 2.1"},
+ {id:"g9-thu-2",group_no:9,day:4,start_time:"10:40:00",end_time:"12:20:00",subject:"BS114 - LAB: Physics & Electronics",room:"B3.1"},
+ {id:"g9-thu-3",group_no:9,day:4,start_time:"12:30:00",end_time:"14:05:00",subject:"CF117 - LEC: Introduction to Programming",room:"HALL A 0.1"},
+ {id:"g9-thu-4",group_no:9,day:4,start_time:"14:10:00",end_time:"14:55:00",subject:"UR112 - LAB: Introduction to Computers",room:"B0.1"},
+ {id:"g9-thu-5",group_no:9,day:4,start_time:"15:00:00",end_time:"15:45:00",subject:"UR112 - TU: Introduction to Computers",room:"B0.1"},
+
+ // Group 10 (10.jpeg)
+ {id:"g10-sat-1",group_no:10,day:6,start_time:"09:00:00",end_time:"10:35:00",subject:"BS116 - TU: Mathematics (1): Calculus for Computing Sciences",room:"Hall A1.1"},
+ {id:"g10-sat-2",group_no:10,day:6,start_time:"10:40:00",end_time:"11:25:00",subject:"UR112 - LAB: Introduction to Computers",room:"B0.2"},
+ {id:"g10-sat-3",group_no:10,day:6,start_time:"11:35:00",end_time:"12:20:00",subject:"UR112 - TU: Introduction to Computers",room:"B0.2"},
+ {id:"g10-sat-4",group_no:10,day:6,start_time:"12:30:00",end_time:"14:05:00",subject:"BS116 - LEC: Mathematics (1): Calculus for Computing Sciences",room:"HALL A2.1"},
+ {id:"g10-sun-1",group_no:10,day:0,start_time:"09:00:00",end_time:"09:45:00",subject:"UR111 - LEC: Human Rights",room:"ONLINE"},
+ {id:"g10-sun-2",group_no:10,day:0,start_time:"09:50:00",end_time:"10:35:00",subject:"UR113 - LEC: Entrepreneurship and Innovation",room:"ONLINE"},
+ {id:"g10-sun-3",group_no:10,day:0,start_time:"12:30:00",end_time:"14:05:00",subject:"BS113 - TUT: English Language (1)",room:"ONLINE"},
+ {id:"g10-mon-1",group_no:10,day:1,start_time:"10:40:00",end_time:"12:20:00",subject:"BS113 - LEC: English (1)",room:"ONLINE"},
+ {id:"g10-wed-1",group_no:10,day:3,start_time:"10:40:00",end_time:"12:20:00",subject:"CF117 - Introduction to Programming LAB",room:"B0.1"},
+ {id:"g10-wed-2",group_no:10,day:3,start_time:"12:30:00",end_time:"14:05:00",subject:"UR112 - LEC: Introduction to Computers",room:"HALL A 1.1"},
+ {id:"g10-thu-1",group_no:10,day:4,start_time:"09:00:00",end_time:"10:35:00",subject:"BS114 - LEC: Physics & Electronics",room:"HALL A 2.1"},
+ {id:"g10-thu-2",group_no:10,day:4,start_time:"12:30:00",end_time:"14:05:00",subject:"CF117 - LEC: Introduction to Programming",room:"HALL A 0.1"},
+ {id:"g10-thu-3",group_no:10,day:4,start_time:"14:10:00",end_time:"15:45:00",subject:"BS114 - LAB: Physics & Electronics",room:"Physics lab 2"},
+
+ // Group 11 (11.jpg)
+ {id:"g11-sat-1",group_no:11,day:6,start_time:"09:00:00",end_time:"09:45:00",subject:"UR112 - LAB: Introduction to Computers",room:"B0.2"},
+ {id:"g11-sat-2",group_no:11,day:6,start_time:"09:50:00",end_time:"10:35:00",subject:"UR112 - TU: Introduction to Computers",room:"B0.2"},
+ {id:"g11-sat-3",group_no:11,day:6,start_time:"10:40:00",end_time:"12:20:00",subject:"BS116 - TU: Mathematics (1): Calculus for Computing Sciences",room:"Hall A1.1"},
+ {id:"g11-sat-4",group_no:11,day:6,start_time:"12:30:00",end_time:"14:05:00",subject:"BS116 - LEC: Mathematics (1): Calculus for Computing Sciences",room:"HALL A2.1"},
+ {id:"g11-sun-1",group_no:11,day:0,start_time:"09:00:00",end_time:"09:45:00",subject:"UR111 - LEC: Human Rights",room:"ONLINE"},
+ {id:"g11-sun-2",group_no:11,day:0,start_time:"09:50:00",end_time:"10:35:00",subject:"UR113 - LEC: Entrepreneurship and Innovation",room:"ONLINE"},
+ {id:"g11-sun-3",group_no:11,day:0,start_time:"10:40:00",end_time:"12:20:00",subject:"BS113 - TUT: English Language (1)",room:"ONLINE"},
+ {id:"g11-mon-1",group_no:11,day:1,start_time:"10:40:00",end_time:"12:20:00",subject:"BS113 - LEC: English (1)",room:"ONLINE"},
+ {id:"g11-wed-1",group_no:11,day:3,start_time:"10:40:00",end_time:"12:20:00",subject:"BS114 - LAB: Physics & Electronics",room:"B3.1"},
+ {id:"g11-wed-2",group_no:11,day:3,start_time:"12:30:00",end_time:"14:05:00",subject:"UR112 - LEC: Introduction to Computers",room:"HALL A 1.1"},
+ {id:"g11-wed-3",group_no:11,day:3,start_time:"14:10:00",end_time:"15:45:00",subject:"CF117 - Introduction to Programming LAB",room:"B1.1"},
+ {id:"g11-thu-1",group_no:11,day:4,start_time:"09:00:00",end_time:"10:35:00",subject:"BS114 - LEC: Physics & Electronics",room:"HALL A 2.1"},
+ {id:"g11-thu-2",group_no:11,day:4,start_time:"12:30:00",end_time:"14:05:00",subject:"CF117 - LEC: Introduction to Programming",room:"HALL A 0.1"},
+
+ // Group 12 (12.jpeg)
+ {id:"g12-sat-1",group_no:12,day:6,start_time:"09:00:00",end_time:"10:35:00",subject:"CF117 - Introduction to Programming LAB",room:"B1.2"},
+ {id:"g12-sat-2",group_no:12,day:6,start_time:"10:40:00",end_time:"12:20:00",subject:"BS116 - TU: Mathematics (1): Calculus for Computing Sciences",room:"Hall A1.1"},
+ {id:"g12-sat-3",group_no:12,day:6,start_time:"12:30:00",end_time:"14:05:00",subject:"BS116 - LEC: Mathematics (1): Calculus for Computing Sciences",room:"HALL A2.1"},
+ {id:"g12-sun-1",group_no:12,day:0,start_time:"09:00:00",end_time:"10:35:00",subject:"UR113 - LEC: Entrepreneurship and Innovation",room:"ONLINE"},
+ {id:"g12-sun-2",group_no:12,day:0,start_time:"10:40:00",end_time:"12:20:00",subject:"BS113 - TUT: English Language (1)",room:"ONLINE"},
+ {id:"g12-mon-1",group_no:12,day:1,start_time:"09:00:00",end_time:"10:35:00",subject:"UR111 - LEC: Human Rights",room:"ONLINE"},
+ {id:"g12-mon-2",group_no:12,day:1,start_time:"10:40:00",end_time:"12:20:00",subject:"BS113 - LEC: English (1)",room:"ONLINE"},
+ {id:"g12-wed-1",group_no:12,day:3,start_time:"10:40:00",end_time:"12:20:00",subject:"BS114 - LAB: Physics & Electronics",room:"Physics lab 2"},
+ {id:"g12-wed-2",group_no:12,day:3,start_time:"12:30:00",end_time:"14:05:00",subject:"UR112 - LEC: Introduction to Computers",room:"HALL A 1.1"},
+ {id:"g12-wed-3",group_no:12,day:3,start_time:"14:10:00",end_time:"14:55:00",subject:"UR112 - LAB: Introduction to Computers",room:"B1.2"},
+ {id:"g12-wed-4",group_no:12,day:3,start_time:"15:00:00",end_time:"15:45:00",subject:"UR112 - TU: Introduction to Computers",room:"B1.2"},
+ {id:"g12-thu-1",group_no:12,day:4,start_time:"09:00:00",end_time:"10:35:00",subject:"BS114 - LEC: Physics & Electronics",room:"HALL A 2.1"},
+ {id:"g12-thu-2",group_no:12,day:4,start_time:"12:30:00",end_time:"14:05:00",subject:"CF117 - LEC: Introduction to Programming",room:"HALL A 0.1"},
+
+ // Group 13 (13.jpeg)
+ {id:"g13-sat-1",group_no:13,day:6,start_time:"09:00:00",end_time:"09:45:00",subject:"BS100 - LEC: Mathematics (0)",room:"HALL A2.1"},
+ {id:"g13-sat-2",group_no:13,day:6,start_time:"09:50:00",end_time:"11:25:00",subject:"BS116 - LEC: Mathematics (1): Calculus for Computing Sciences",room:"HALL A2.1"},
+ {id:"g13-sat-3",group_no:13,day:6,start_time:"14:10:00",end_time:"15:45:00",subject:"CF117 - Introduction to Programming LAB",room:"B1.1"},
+ {id:"g13-sun-1",group_no:13,day:0,start_time:"09:00:00",end_time:"09:45:00",subject:"UR111 - LEC: Human Rights",room:"ONLINE"},
+ {id:"g13-sun-2",group_no:13,day:0,start_time:"09:50:00",end_time:"10:35:00",subject:"UR113 - LEC: Entrepreneurship and Innovation",room:"ONLINE"},
+ {id:"g13-mon-1",group_no:13,day:1,start_time:"10:40:00",end_time:"12:20:00",subject:"BS113 - LEC: English (1)",room:"ONLINE"},
+ {id:"g13-mon-2",group_no:13,day:1,start_time:"12:30:00",end_time:"14:05:00",subject:"BS113 - TUT: English Language (1)",room:"ONLINE"},
+ {id:"g13-wed-1",group_no:13,day:3,start_time:"09:00:00",end_time:"09:45:00",subject:"UR112 - LAB: Introduction to Computers",room:"B1.1"},
+ {id:"g13-wed-2",group_no:13,day:3,start_time:"09:50:00",end_time:"10:35:00",subject:"UR112 - TU: Introduction to Computers",room:"B1.1"},
+ {id:"g13-wed-3",group_no:13,day:3,start_time:"10:40:00",end_time:"12:20:00",subject:"UR112 - LEC: Introduction to Computers",room:"HALL A 1.1"},
+ {id:"g13-wed-4",group_no:13,day:3,start_time:"12:30:00",end_time:"14:05:00",subject:"CF117 - LEC: Introduction to Programming",room:"HALL A 0.1"},
+ {id:"g13-thu-1",group_no:13,day:4,start_time:"09:00:00",end_time:"10:35:00",subject:"BS114 - LAB: Physics & Electronics",room:"Physics lab 2"},
+ {id:"g13-thu-2",group_no:13,day:4,start_time:"10:40:00",end_time:"12:20:00",subject:"BS114 - LEC: Physics & Electronics",room:"HALL A 2.1"},
+ {id:"g13-thu-3",group_no:13,day:4,start_time:"12:30:00",end_time:"14:05:00",subject:"BS116 - TU: Mathematics (1): Calculus for Computing Sciences",room:"B.Class room 3"},
+ {id:"g13-thu-4",group_no:13,day:4,start_time:"14:10:00",end_time:"15:45:00",subject:"BS100 - TUT: Mathematics (0)",room:"HALL A0.1"},
+
+ // Group 14 (14.jpeg)
+ {id:"g14-sat-1",group_no:14,day:6,start_time:"09:00:00",end_time:"09:45:00",subject:"BS100 - LEC: Mathematics (0)",room:"HALL A2.1"},
+ {id:"g14-sat-2",group_no:14,day:6,start_time:"09:50:00",end_time:"11:25:00",subject:"BS116 - LEC: Mathematics (1): Calculus for Computing Sciences",room:"HALL A2.1"},
+ {id:"g14-sat-3",group_no:14,day:6,start_time:"14:10:00",end_time:"15:45:00",subject:"CF117 - Introduction to Programming LAB",room:"B0.1"},
+ {id:"g14-sun-1",group_no:14,day:0,start_time:"09:00:00",end_time:"09:45:00",subject:"UR111 - LEC: Human Rights",room:"ONLINE"},
+ {id:"g14-sun-2",group_no:14,day:0,start_time:"09:50:00",end_time:"10:35:00",subject:"UR113 - LEC: Entrepreneurship and Innovation",room:"ONLINE"},
+ {id:"g14-mon-1",group_no:14,day:1,start_time:"10:40:00",end_time:"12:20:00",subject:"BS113 - LEC: English (1)",room:"ONLINE"},
+ {id:"g14-mon-2",group_no:14,day:1,start_time:"12:30:00",end_time:"14:05:00",subject:"BS113 - TUT: English Language (1)",room:"ONLINE"},
+ {id:"g14-wed-1",group_no:14,day:3,start_time:"09:00:00",end_time:"10:35:00",subject:"BS114 - LAB: Physics & Electronics",room:"B3.1"},
+ {id:"g14-wed-2",group_no:14,day:3,start_time:"10:40:00",end_time:"12:20:00",subject:"UR112 - LEC: Introduction to Computers",room:"HALL A 1.1"},
+ {id:"g14-wed-3",group_no:14,day:3,start_time:"12:30:00",end_time:"14:05:00",subject:"CF117 - LEC: Introduction to Programming",room:"HALL A 0.1"},
+ {id:"g14-thu-1",group_no:14,day:4,start_time:"09:00:00",end_time:"10:35:00",subject:"BS116 - TU: Mathematics (1): Calculus for Computing Sciences",room:"B.Class room 1"},
+ {id:"g14-thu-2",group_no:14,day:4,start_time:"10:40:00",end_time:"12:20:00",subject:"BS114 - LEC: Physics & Electronics",room:"HALL A 2.1"},
+ {id:"g14-thu-3",group_no:14,day:4,start_time:"12:30:00",end_time:"13:15:00",subject:"UR112 - LAB: Introduction to Computers",room:"B1.1"},
+ {id:"g14-thu-4",group_no:14,day:4,start_time:"13:20:00",end_time:"14:05:00",subject:"UR112 - TU: Introduction to Computers",room:"B1.1"},
+ {id:"g14-thu-5",group_no:14,day:4,start_time:"14:10:00",end_time:"15:45:00",subject:"BS100 - TUT: Mathematics (0)",room:"HALL A0.1"},
+
+ // Group 15 (15.jpeg)
+ {id:"g15-sat-1",group_no:15,day:6,start_time:"09:00:00",end_time:"09:45:00",subject:"BS100 - LEC: Mathematics (0)",room:"HALL A2.1"},
+ {id:"g15-sat-2",group_no:15,day:6,start_time:"09:50:00",end_time:"11:25:00",subject:"BS116 - LEC: Mathematics (1): Calculus for Computing Sciences",room:"HALL A2.1"},
+ {id:"g15-sat-3",group_no:15,day:6,start_time:"14:10:00",end_time:"14:55:00",subject:"UR112 - LAB: Introduction to Computers",room:"B2.1"},
+ {id:"g15-sat-4",group_no:15,day:6,start_time:"15:00:00",end_time:"15:45:00",subject:"UR112 - TU: Introduction to Computers",room:"B2.1"},
+ {id:"g15-sun-1",group_no:15,day:0,start_time:"09:00:00",end_time:"09:45:00",subject:"UR111 - LEC: Human Rights",room:"ONLINE"},
+ {id:"g15-sun-2",group_no:15,day:0,start_time:"09:50:00",end_time:"10:35:00",subject:"UR113 - LEC: Entrepreneurship and Innovation",room:"ONLINE"},
+ {id:"g15-mon-1",group_no:15,day:1,start_time:"10:40:00",end_time:"12:20:00",subject:"BS113 - LEC: English (1)",room:"ONLINE"},
+ {id:"g15-mon-2",group_no:15,day:1,start_time:"12:30:00",end_time:"14:05:00",subject:"BS113 - TUT: English Language (1)",room:"ONLINE"},
+ {id:"g15-wed-1",group_no:15,day:3,start_time:"09:00:00",end_time:"10:35:00",subject:"CF117 - Introduction to Programming LAB",room:"B0.1"},
+ {id:"g15-wed-2",group_no:15,day:3,start_time:"10:40:00",end_time:"12:20:00",subject:"UR112 - LEC: Introduction to Computers",room:"HALL A 1.1"},
+ {id:"g15-wed-3",group_no:15,day:3,start_time:"12:30:00",end_time:"14:05:00",subject:"CF117 - LEC: Introduction to Programming",room:"HALL A 0.1"},
+ {id:"g15-thu-1",group_no:15,day:4,start_time:"09:00:00",end_time:"10:35:00",subject:"BS114 - LAB: Physics & Electronics",room:"B3.1"},
+ {id:"g15-thu-2",group_no:15,day:4,start_time:"10:40:00",end_time:"12:20:00",subject:"BS114 - LEC: Physics & Electronics",room:"HALL A 2.1"},
+ {id:"g15-thu-3",group_no:15,day:4,start_time:"12:30:00",end_time:"14:05:00",subject:"BS116 - TU: Mathematics (1): Calculus for Computing Sciences",room:"B.Class room 1"},
+ {id:"g15-thu-4",group_no:15,day:4,start_time:"14:10:00",end_time:"15:45:00",subject:"BS100 - TUT: Mathematics (0)",room:"HALL A0.1"},
+
+ // Group 16 (16.jpeg)
+ {id:"g16-sat-1",group_no:16,day:6,start_time:"09:00:00",end_time:"09:45:00",subject:"BS100 - LEC: Mathematics (0)",room:"HALL A2.1"},
+ {id:"g16-sat-2",group_no:16,day:6,start_time:"09:50:00",end_time:"11:25:00",subject:"BS116 - LEC: Mathematics (1): Calculus for Computing Sciences",room:"HALL A2.1"},
+ {id:"g16-sat-3",group_no:16,day:6,start_time:"12:30:00",end_time:"13:15:00",subject:"UR112 - LAB: Introduction to Computers",room:"B2.2"},
+ {id:"g16-sat-4",group_no:16,day:6,start_time:"13:20:00",end_time:"14:05:00",subject:"UR112 - TU: Introduction to Computers",room:"B2.2"},
+ {id:"g16-sat-5",group_no:16,day:6,start_time:"14:10:00",end_time:"15:45:00",subject:"CF117 - Introduction to Programming LAB",room:"B1.2"},
+ {id:"g16-sun-1",group_no:16,day:0,start_time:"09:00:00",end_time:"09:45:00",subject:"UR111 - LEC: Human Rights",room:"ONLINE"},
+ {id:"g16-sun-2",group_no:16,day:0,start_time:"09:50:00",end_time:"10:35:00",subject:"UR113 - LEC: Entrepreneurship and Innovation",room:"ONLINE"},
+ {id:"g16-mon-1",group_no:16,day:1,start_time:"10:40:00",end_time:"12:20:00",subject:"BS113 - LEC: English (1)",room:"ONLINE"},
+ {id:"g16-mon-2",group_no:16,day:1,start_time:"12:30:00",end_time:"14:05:00",subject:"BS113 - TUT: English Language (1)",room:"ONLINE"},
+ {id:"g16-wed-1",group_no:16,day:3,start_time:"09:00:00",end_time:"10:35:00",subject:"BS114 - LAB: Physics & Electronics",room:"Physics lab 2"},
+ {id:"g16-wed-2",group_no:16,day:3,start_time:"10:40:00",end_time:"12:20:00",subject:"UR112 - LEC: Introduction to Computers",room:"HALL A 1.1"},
+ {id:"g16-wed-3",group_no:16,day:3,start_time:"12:30:00",end_time:"14:05:00",subject:"CF117 - LEC: Introduction to Programming",room:"HALL A 0.1"},
+ {id:"g16-wed-4",group_no:16,day:3,start_time:"14:10:00",end_time:"15:45:00",subject:"BS116 - TU: Mathematics (1): Calculus for Computing Sciences",room:"HALL A 2.1"},
+ {id:"g16-thu-1",group_no:16,day:4,start_time:"10:40:00",end_time:"12:20:00",subject:"BS114 - LEC: Physics & Electronics",room:"HALL A 2.1"},
+ {id:"g16-thu-2",group_no:16,day:4,start_time:"14:10:00",end_time:"15:45:00",subject:"BS100 - TUT: Mathematics (0)",room:"HALL A0.1"}
+];
+
+const $=id=>document.getElementById(id), $$=s=>document.querySelectorAll(s);
+const pref={get(k){try{return localStorage.getItem("tiu_"+k)}catch{return null}},set(k,v){try{localStorage.setItem("tiu_"+k,v)}catch{}}};
+let lang=pref.get("lang")==="ar"?"ar":"en", realUser=null, actingUser=null, page="home", sb=null, toastTimer, loadId=0, activeCourseModal=null;
+const empty=()=>({complaints:[],lost_items:[],posts:[],schedule:[],materials:[],profiles:[],courses:[],assignments:[],submissions:[],grades:[]});
+let data=empty();
+const i=()=>lang==="ar"?1:0, t=k=>T[k]?T[k][i()]:k;
+
+const targetUser=()=>actingUser||realUser;
+const isRealAdmin=()=>realUser?.role==="admin"&&realUser.approved;
+const isAdmin=()=>isRealAdmin();
+const isStaff=()=>isRealAdmin()||(["admin","doctor","assistant"].includes(targetUser()?.role)&&targetUser()?.approved);
+const roleName=r=>t("role"+r[0].toUpperCase()+r.slice(1));
+
+const validIuEmail=e=>/^[^\s@]+@iu\.edu\.eg$/i.test(String(e||"").trim());
+
+const fmt=d=>d?new Date(d.length===10?d+"T00:00:00":d).toLocaleDateString(lang==="ar"?"ar-EG":"en-GB",{day:"numeric",month:"short",year:"numeric"}):"";
+const fmtDT=d=>d?new Date(d).toLocaleString(lang==="ar"?"ar-EG":"en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}):"";
+
+function el(tag,props={},...kids){const n=document.createElement(tag);Object.assign(n,props);n.append(...kids.filter(Boolean));return n}
+function toast(msg,error){const x=$("toast");x.textContent=msg;x.classList.toggle("error",!!error);x.classList.remove("hidden");clearTimeout(toastTimer);toastTimer=setTimeout(()=>x.classList.add("hidden"),4000)}
+async function run(btn,fn){if(btn?.disabled)return;let label;if(btn){label=btn.textContent;btn.disabled=true;btn.textContent=t("loading")}try{await fn()}catch(e){console.error(e);toast(e?.message||t("failed"),true)}finally{if(btn){btn.disabled=false;btn.textContent=btn.dataset.i18n?t(btn.dataset.i18n):label}}}
+async function q(query){const r=await query;if(r.error)throw r.error;return r.data}
+
+function applyLanguage(){
+ document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.title=t("uniName");
+ $$("[data-i18n]").forEach(n=>{if(!n.disabled)n.textContent=t(n.dataset.i18n)});
+ $$("[data-i18n-placeholder]").forEach(n=>n.placeholder=t(n.dataset.i18nPlaceholder));
+ $$("[data-search]").forEach(n=>n.placeholder=t("search"));
+ $("languageSelect").value=$("appLanguageSelect").value=lang;
+ $("footer").textContent=t("uniName")+" © "+new Date().getFullYear();
+ $$(".group-options").forEach(s=>{const v=s.value;s.replaceChildren();if(s.dataset.all)s.append(new Option(t("allGroups"),""));for(let n=1;n<=16;n++)s.append(new Option(t("group")+" "+n,n));if([...s.options].some(o=>o.value===v))s.value=v});
+ const day=$("sDay"),dv=day.value||0;day.replaceChildren(...DAYS.map((d,n)=>new Option(d[i()],n)));day.value=dv;
+ renderRoleFields();
+ if(realUser)render();
+}
+function setLang(v){lang=v;pref.set("lang",v);applyLanguage()}
+function setTheme(v){document.documentElement.dataset.theme=v;pref.set("theme",v)}
+function showPage(name){
+ if(name==="users"&&!isRealAdmin())name="home";page=name;
+ $$(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+name));
+ $$(".nav-btn[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+ $("pageHeading").textContent=t(name);
+ if(["news","lost","trips","events"].includes(name))openSub(true);
+ $("sidebar").classList.remove("open");
+ updatePostPanel();window.scrollTo(0,0);
+}
+function openSub(v){$("annSub").classList.toggle("open",v);$("annToggle").setAttribute("aria-expanded",v)}
+const KIND={news:"news",trips:"trip",events:"event"};
+function updatePostPanel(){const k=KIND[page];$("postPanel").classList.toggle("hidden",!(k&&(isAdmin()||(isStaff()&&k!=="trip"))))}
+
+function syncDeviceAuthUI(){
+ const locked=isDeviceLocked();
+ $("authTabs").classList.toggle("hidden",locked);
+ $("deviceLockedBadge").classList.toggle("hidden",!locked);
+ if(locked)authView("login");
+}
+
+function authView(v){
+ if(v==="register"&&isDeviceLocked()){
+  toast(t("deviceAlreadyRegistered"),true);
+  v="login";
+ }
+ ["login","register","reset"].forEach(n=>$(n+"View").classList.toggle("hidden",n!==v));
+ $("tabLogin").classList.toggle("active",v==="login");
+ $("tabRegister").classList.toggle("active",v==="register");
+}
+
+function renderRoleFields(){
+ const role=$("regRole").value,box=$("dynamicFields");if(!box)return;
+ box.replaceChildren();if(!role)return;
+ const add=(id,key,node)=>{node.id=id;node.required=true;box.append(el("div",{className:"field"},el("label",{htmlFor:id,textContent:t(key)}),node))};
+ const input=(id,key,type="text",ph="")=>{const n=el("input",{type,placeholder:ph||t(key)});if(type==="password")n.minLength=6;add(id,key,n)};
+ input("firstName","firstName");input("lastName","lastName");
+ input("uniEmail","universityEmail","email","student@iu.edu.eg");
+ if(role!=="assistant")input("uniId","universityId");
+ if(role==="student"){const s=el("select");for(let n=1;n<=16;n++)s.append(new Option(t("group")+" "+n,n));add("groupSelect","group",s)}
+ input("regPassword","passwordMin","password","••••@sis••••");
+}
+
+async function register(){
+ if(isDeviceLocked()){
+  syncDeviceAuthUI();
+  return toast(t("deviceAlreadyRegistered"),true);
+ }
+ const role=$("regRole").value,val=id=>$(id)?.value.trim()||"";
+ const first=val("firstName"),last=val("lastName"),email=val("uniEmail").toLowerCase();
+ const pass=$("regPassword").value;
+ if(!first||!last)return toast(t("required"),true);
+ if(!validIuEmail(email))return toast(t("badDomain"),true);
+ if(!validSisPass(pass))return toast(t("badPassSis"),true);
+
+ const res=await q(sb.auth.signUp({
+  email,
+  password:pass,
+  options:{data:{role,full_name:first+" "+last,university_id:val("uniId"),student_group:role==="student"?$("groupSelect").value:""}}
+ }));
+
+ // Lock this device permanently after first successful registration
+ lockDevice();
+ $("registerForm").reset();renderRoleFields();syncDeviceAuthUI();
+
+ if(!res.session){
+  authView("login");
+  $("loginEmail").value=email;
+  return toast(t("checkEmail"));
+ }
+ await enter(res.session.user);
+ toast(t("registerSuccess"));
+}
+
+async function enter(authUser){
+ const p=await q(sb.from("profiles").select("*").eq("id",authUser.id).maybeSingle());
+ if(!p){showLogin();throw new Error("Profile not found")}
+ if(!validIuEmail(authUser.email) && !(p.role==="admin" && p.approved===true)){
+  await sb.auth.signOut({scope:"local"});
+  showLogin();
+  throw new Error(t("badDomain"));
+ }
+ // Also lock device on login so a used device can never create another account
+ lockDevice();
+ realUser={...p,email:authUser.email,role:["admin","doctor","assistant"].includes(p.role)?p.role:"student",approved:p.approved===true};
+ actingUser=null;
+ data=empty();$("loginScreen").classList.add("hidden");$("app").classList.remove("hidden");
+ $("groupView").value=realUser.student_group||1;$("fullName").value=realUser.full_name||"";
+ if($("newAdminEmail"))$("newAdminEmail").value=realUser.email||"";
+ showPage("home");render();await load();
+}
+function showLogin(){
+ realUser=null;actingUser=null;data=empty();loadId++;
+ $("app").classList.add("hidden");$("loginScreen").classList.remove("hidden");
+ syncDeviceAuthUI();
+ authView("login");
+}
+
+function controlAccount(profile){
+ if(!isRealAdmin())return;
+ actingUser={...profile,role:["admin","doctor","assistant"].includes(profile.role)?profile.role:"student",approved:profile.approved===true};
+ $("groupView").value=actingUser.student_group||1;
+ $("fullName").value=actingUser.full_name||"";
+ showPage("courses");
+ render();
+ toast(t("controlling")+(actingUser.full_name||actingUser.id));
+}
+
+function exitControlAccount(){
+ actingUser=null;
+ $("groupView").value=realUser.student_group||1;
+ $("fullName").value=realUser.full_name||"";
+ showPage("users");
+ render();
+}
+
+async function load(){
+ if(!realUser)return;const mine=++loadId,next=empty();
+ await Promise.all(Object.keys(next).map(async name=>{
+  try{
+   let query=sb.from(name).select("*");
+   if(["complaints","lost_items","posts","materials","assignments"].includes(name))query=query.order("created_at",{ascending:false});
+   if(name==="schedule")query=query.order("day").order("start_time");
+   next[name]=await q(query.limit(1000))||[];
+  }catch(e){next[name]=data[name]||[]}
+ }));
+ if(mine!==loadId||!realUser)return;
+ data=next;
+ if(!data.courses.length)data.courses=[...DEFAULT_COURSES];
+ else data.courses=data.courses.map(c=>({...c,url:c.url||COURSE_HUB_URLS[c.code]||""}));
+ if(!data.schedule.length)data.schedule=[...BUILTIN_SCHEDULES];
+ const me=data.profiles.find(p=>p.id===realUser.id);
+ if(me)Object.assign(realUser,{full_name:me.full_name,student_group:me.student_group,approved:me.approved===true});
+ if(actingUser){
+  const act=data.profiles.find(p=>p.id===actingUser.id);
+  if(act)Object.assign(actingUser,{full_name:act.full_name,student_group:act.student_group,approved:act.approved===true});
+ }
+ render();
+ if(activeCourseModal){
+  const freshCourse=(data.courses.length?data.courses:DEFAULT_COURSES).find(c=>c.code===activeCourseModal.code);
+  if(freshCourse&&!$("modal").classList.contains("hidden"))openCourseDetails(freshCourse);
+ }
+}
+
+async function change(query){await q(query);toast(t("saved"));await load()}
+function actionBtn(key,fn,extraClass=""){const b=el("button",{type:"button",className:"ghost "+extraClass,textContent:t(key)});b.onclick=()=>run(b,fn);return b}
+const delBtn=(table,id)=>actionBtn("delete",async()=>{if(confirm(t("confirmDelete")))await change(sb.from(table).delete().eq("id",id))},"danger");
+
+function populateCourseSelects(){
+ const courses=data.courses.length?data.courses:DEFAULT_COURSES;
+ ["aCourse","mCourse"].forEach(id=>{
+  const s=$(id);if(!s)return;const v=s.value;
+  s.replaceChildren(...courses.map(c=>new Option(`${c.code} - ${c.title}`,c.code)));
+  if(v)s.value=v;
+ });
+ const f=$("assignFilterCourse");
+ if(f){const v=f.value;f.replaceChildren(new Option(t("myCourses")+" (All)","all"),...courses.map(c=>new Option(`${c.code} - ${c.title}`,c.code)));f.value=v||"all"}
+}
+
+function renderDashboard(){
+ const u=targetUser();
+ const courses=data.courses.length?data.courses:DEFAULT_COURSES;
+ const courseMap=Object.fromEntries(courses.map(c=>[c.code,c.title]));
+ const mySubs=Object.fromEntries(data.submissions.filter(s=>s.student_id===u.id).map(s=>[s.assignment_id,s]));
+ const daysFilter=$("assignFilterTime").value;
+ const courseFilter=$("assignFilterCourse").value;
+ const term=$("assignSearch").value.trim().toLowerCase();
+ const now=Date.now();
+
+ const listItems=data.assignments.filter(a=>{
+  if(u.role==="student"&&a.group_no&&String(a.group_no)!==String(u.student_group))return false;
+  if(courseFilter!=="all"&&a.course_code!==courseFilter)return false;
+  if(term&&!(a.title+" "+a.course_code+" "+(courseMap[a.course_code]||"")).toLowerCase().includes(term))return false;
+  if(daysFilter!=="all"){
+   const diff=(new Date(a.due_at).getTime()-now)/(1000*60*60*24);
+   if(diff<0||diff>Number(daysFilter))return false;
+  }
+  return true;
+ }).sort((a,b)=>new Date(a.due_at)-new Date(b.due_at));
+
+ const makeAssignNode=a=>{
+  const sub=mySubs[a.id];
+  const btn=el("button",{className:sub?"ghost":"primary",style:"padding:8px 14px;font-size:12px",textContent:sub?t("done"):t("addSubmission")});
+  btn.onclick=()=>openSubmissionModal(a,sub);
+  const actions=el("div",{className:"row"},btn,isRealAdmin()&&delBtn("assignments",a.id));
+  if(isStaff()){
+   const viewSubs=el("button",{className:"ghost",textContent:`Submissions (${data.submissions.filter(s=>s.assignment_id===a.id).length})`});
+   viewSubs.onclick=()=>openSubmissionsListModal(a);
+   actions.append(viewSubs);
+  }
+  return el("div",{className:"assign-row"},
+   el("div",{className:"assign-icon",textContent:"📄"}),
+   el("div",{style:"flex:1"},
+    el("div",{style:"font-weight:700;color:var(--title)",textContent:a.title}),
+    el("div",{className:"meta",textContent:`Due: ${fmtDT(a.due_at)} · ${a.course_code} ${courseMap[a.course_code]||""} · ${a.group_no?t("group")+" "+a.group_no:t("allGroups")}`}),
+    a.description&&el("p",{className:"muted",style:"margin:6px 0",textContent:a.description}),
+    actions
+   )
+  );
+ };
+
+ $("timelineList").replaceChildren(...(listItems.length?listItems.map(makeAssignNode):[el("p",{className:"muted",textContent:t("empty")})]));
+ $("homeAssignments").replaceChildren(...(listItems.slice(0,4).length?listItems.slice(0,4).map(makeAssignNode):[el("p",{className:"muted",textContent:t("empty")})]));
+ $("assignCount").textContent=listItems.length;
+}
+
+function openSubmissionModal(a,sub){
+ const u=targetUser();
+ const box=$("modalBody");
+ const urlIn=el("input",{type:"url",className:"control",value:sub?.submission_url||"",placeholder:"https://drive.google.com/...",required:true});
+ const noteIn=el("textarea",{className:"control",value:sub?.notes||"",placeholder:t("notes")});
+ const saveBtn=el("button",{className:"primary full",type:"submit",textContent:t("save")});
+ const form=el("form",{},
+  el("h3",{textContent:a.title}),
+  el("p",{className:"muted",textContent:`Student: ${u.full_name||u.email} · Due: ${fmtDT(a.due_at)}`}),
+  el("div",{className:"field"},el("label",{textContent:t("submissionUrl")}),urlIn),
+  el("div",{className:"field"},el("label",{textContent:t("notes")}),noteIn),
+  saveBtn
+ );
+ form.onsubmit=e=>{e.preventDefault();run(saveBtn,async()=>{
+  await change(sb.from("submissions").upsert({
+   assignment_id:a.id,student_id:u.id,student_name:u.full_name||u.email,
+   submission_url:urlIn.value.trim(),notes:noteIn.value.trim(),submitted_at:new Date().toISOString()
+  },{onConflict:"assignment_id,student_id"}));
+  $("modal").classList.add("hidden");
+ })};
+ box.replaceChildren(form);
+ $("modal").classList.remove("hidden");
+}
+
+function openSubmissionsListModal(a){
+ const subs=data.submissions.filter(s=>s.assignment_id===a.id);
+ const box=$("modalBody");
+ box.replaceChildren(
+  el("h3",{textContent:`${a.title} — Submissions (${subs.length})`}),
+  ...(subs.length?subs.map(s=>el("div",{className:"list-card"},
+   el("strong",{textContent:s.student_name}),
+   el("div",{className:"meta",textContent:fmtDT(s.submitted_at)}),
+   s.notes&&el("p",{textContent:s.notes}),
+   s.submission_url&&el("a",{href:s.submission_url,target:"_blank",textContent:t("open")+" ↗"})
+  )):[el("p",{className:"muted",textContent:t("empty")})])
+ );
+ $("modal").classList.remove("hidden");
+}
+
+function renderCourses(){
+ const u=targetUser();
+ const courses=data.courses.length?data.courses:DEFAULT_COURSES;
+ $("courseCount").textContent=courses.length;
+ const gradeMap=Object.fromEntries(data.grades.filter(g=>g.student_id===u.id).map(g=>[g.course_code,g.grade]));
+ $("gradesTableHeading").textContent=`${t("gradesOverview")} — ${u.full_name||u.email}`;
+
+ $("coursesGrid").replaceChildren(...courses.map(c=>{
+  const hubUrl=c.url||COURSE_HUB_URLS[c.code]||"";
+  const openBtn=el("button",{className:isStaff()?"primary":"ghost",style:"padding:8px 14px;font-size:12px",textContent:t("openCourse")});
+  openBtn.onclick=()=>openCourseDetails(c);
+  const hubLink=hubUrl&&el("a",{href:hubUrl,target:"_blank",rel:"noopener noreferrer",className:"course-hub-link",style:"font-size:12px",textContent:t("courseHubLink")+" ↗"});
+  return el("div",{className:"course-card"},
+   el("div",{className:"course-banner",style:`background:${c.color||"#173f5f"}`},
+    el("span",{className:"badge",style:"background:#ffffff25;color:#fff",textContent:c.code}),
+    isRealAdmin()&&c.id.length>5&&delBtn("courses",c.id)
+   ),
+   el("div",{className:"course-body"},
+    el("div",{className:"course-code",textContent:c.code}),
+    el("h4",{className:"course-title",textContent:c.title}),
+    el("div",{className:"meta",textContent:`${c.progress||100}% complete · ${t("grade")}: ${gradeMap[c.code]||"-"}`}),
+    el("div",{className:"prog-bar"},el("div",{className:"prog-fill",style:`width:${c.progress||100}%`})),
+    el("div",{className:"row"},openBtn,hubLink)
+   )
+  );
+ }));
+
+ $("gradesTableBody").replaceChildren(...courses.map(c=>{
+  const gVal=gradeMap[c.code]||"-";
+  const adminCell=el("td");
+  if(isStaff()){
+   const inp=el("input",{className:"control",style:"max-width:110px;padding:6px",value:gVal==="-"?"":gVal,placeholder:"0.00"});
+   const b=el("button",{className:"ghost",textContent:t("save")});
+   b.onclick=()=>run(b,()=>change(sb.from("grades").upsert({student_id:u.id,course_code:c.code,grade:inp.value.trim()||"-"},{onConflict:"student_id,course_code"})));
+   adminCell.append(el("div",{className:"row",style:"margin:0"},inp,b));
+  }
+  return el("tr",{},el("td",{textContent:`${c.code} — ${c.title}`}),el("td",{style:"font-weight:700",textContent:gVal}),adminCell);
+ }));
+}
+
+function openCourseDetails(c){
+ activeCourseModal=c;
+ const hubUrl=c.url||COURSE_HUB_URLS[c.code]||"";
+ const mats=[
+  ...(hubUrl?[{id:"hub-"+c.code,course:c.code,title:`${c.code} — ${t("courseHubLink")}`,url:hubUrl,group_no:null,created_at:"",isBuiltinHub:true}]:[]),
+  ...data.materials.filter(m=>m.course===c.code)
+ ];
+ const assigns=data.assignments.filter(a=>a.course_code===c.code);
+ const box=$("modalBody");
+ const sections=[];
+
+ const closeBtn=el("button",{className:"ghost",textContent:t("close")});
+ closeBtn.onclick=()=>{$("modal").classList.add("hidden");activeCourseModal=null};
+ sections.push(el("div",{style:"display:flex;justify-content:space-between;align-items:center;gap:10px"},
+  el("h3",{style:"margin:0",textContent:`${c.code} — ${c.title}`}),closeBtn
+ ));
+
+ if(hubUrl){
+  sections.push(el("div",{className:"list-card"},
+   el("div",{className:"row",style:"justify-content:space-between;margin:0"},
+    el("a",{href:hubUrl,target:"_blank",rel:"noopener noreferrer",textContent:`${t("courseHubLink")}: ${hubUrl} ↗`})
+   ),
+   el("div",{className:"meta",textContent:t("allGroups")})
+  ));
+ }
+
+ if(isStaff()){
+  if(isRealAdmin()&&c.id.length>5){
+   const codeIn=el("input",{className:"control",value:c.code,required:true});
+   const titleIn=el("input",{className:"control",value:c.title,required:true});
+   const progIn=el("input",{type:"number",className:"control",min:0,max:100,value:c.progress||100});
+   const colIn=el("input",{type:"color",className:"control",style:"height:42px",value:c.color||"#173f5f"});
+   const editBtn=el("button",{className:"ghost",type:"submit",textContent:t("save")});
+   const editForm=el("form",{className:"form-grid"},
+    el("div",{className:"field"},el("label",{textContent:t("courseCode")}),codeIn),
+    el("div",{className:"field"},el("label",{textContent:t("courseName")}),titleIn),
+    el("div",{className:"field"},el("label",{textContent:t("progressPct")}),progIn),
+    el("div",{className:"field"},el("label",{textContent:t("bannerColor")}),colIn),
+    el("div",{className:"field full-width"},editBtn)
+   );
+   editForm.onsubmit=e=>{e.preventDefault();run(editBtn,()=>change(sb.from("courses").update({
+    code:codeIn.value.trim(),title:titleIn.value.trim(),progress:Number(progIn.value),color:colIn.value
+   }).eq("id",c.id)))};
+   sections.push(el("div",{className:"admin-box"},el("h5",{textContent:t("editCourseSettings")}),editForm));
+  }
+
+  const lecTitle=el("input",{className:"control",placeholder:"Lecture 1 - PDF / Video",required:true});
+  const lecUrl=el("input",{type:"url",className:"control",placeholder:"https://drive.google.com/...",required:true});
+  const lecGrp=el("select",{className:"control"});
+  lecGrp.append(new Option(t("allGroups"),""));
+  for(let n=1;n<=16;n++)lecGrp.append(new Option(t("group")+" "+n,n));
+  const lecBtn=el("button",{className:"primary",type:"submit",textContent:t("publish")});
+  const lecForm=el("form",{className:"form-grid"},
+   el("div",{className:"field"},el("label",{textContent:t("subject")}),lecTitle),
+   el("div",{className:"field"},el("label",{textContent:t("link")}),lecUrl),
+   el("div",{className:"field"},el("label",{textContent:t("group")}),lecGrp),
+   el("div",{className:"field",style:"display:flex;align-items:flex-end"},lecBtn)
+  );
+  lecForm.onsubmit=e=>{e.preventDefault();run(lecBtn,async()=>{
+   await change(sb.from("materials").insert({
+    course:c.code,title:lecTitle.value.trim(),url:lecUrl.value.trim(),group_no:lecGrp.value?Number(lecGrp.value):null
+   }));
+  })};
+  sections.push(el("div",{className:"admin-box"},el("h5",{textContent:t("addLectureHere")}),lecForm));
+
+  const asTitle=el("input",{className:"control",placeholder:"Assignment 1 / Sheet 1",required:true});
+  const asDue=el("input",{type:"datetime-local",className:"control",required:true});
+  const asGrp=el("select",{className:"control"});
+  asGrp.append(new Option(t("allGroups"),""));
+  for(let n=1;n<=16;n++)asGrp.append(new Option(t("group")+" "+n,n));
+  const asDesc=el("textarea",{className:"control",placeholder:t("details")});
+  const asBtn=el("button",{className:"primary",type:"submit",textContent:t("publish")});
+  const asForm=el("form",{className:"form-grid"},
+   el("div",{className:"field"},el("label",{textContent:t("subject")}),asTitle),
+   el("div",{className:"field"},el("label",{textContent:t("dueDate")}),asDue),
+   el("div",{className:"field"},el("label",{textContent:t("group")}),asGrp),
+   el("div",{className:"field full-width"},el("label",{textContent:t("details")}),asDesc),
+   el("div",{className:"field full-width"},asBtn)
+  );
+  asForm.onsubmit=e=>{e.preventDefault();run(asBtn,async()=>{
+   await change(sb.from("assignments").insert({
+    course_code:c.code,title:asTitle.value.trim(),due_at:new Date(asDue.value).toISOString(),
+    group_no:asGrp.value?Number(asGrp.value):null,description:asDesc.value.trim(),created_by:realUser.id
+   }));
+  })};
+  sections.push(el("div",{className:"admin-box"},el("h5",{textContent:t("addAssignHere")}),asForm));
+ }
+
+ sections.push(el("h4",{style:"margin:18px 0 8px",textContent:t("pendingAssignments")}));
+ if(assigns.length){
+  assigns.forEach(a=>{
+   const mySub=data.submissions.find(s=>s.assignment_id===a.id&&s.student_id===targetUser().id);
+   const subBtn=el("button",{className:mySub?"ghost":"primary",style:"padding:6px 12px;font-size:12px",textContent:mySub?t("done"):t("addSubmission")});
+   subBtn.onclick=()=>openSubmissionModal(a,mySub);
+   const row=el("div",{className:"row"},subBtn,isStaff()&&delBtn("assignments",a.id));
+   sections.push(el("div",{className:"list-card"},
+    el("strong",{textContent:a.title}),
+    el("div",{className:"meta",textContent:`Due: ${fmtDT(a.due_at)} · ${a.group_no?t("group")+" "+a.group_no:t("allGroups")}`}),
+    a.description&&el("p",{textContent:a.description}),
+    row
+   ));
+  });
+ }else{
+  sections.push(el("p",{className:"muted",textContent:t("empty")}));
+ }
+
+ sections.push(el("h4",{style:"margin:18px 0 8px",textContent:t("lecturesList")}));
+ if(mats.length){
+  mats.forEach(m=>{
+   sections.push(el("div",{className:"list-card"},
+    el("div",{className:"row",style:"justify-content:space-between;margin:0"},
+     el("a",{href:m.url,target:"_blank",rel:"noopener noreferrer",textContent:m.title+" ↗"}),
+     !m.isBuiltinHub&&isStaff()&&delBtn("materials",m.id)
+    ),
+    el("div",{className:"meta",textContent:`${m.group_no?t("group")+" "+m.group_no:t("allGroups")}${m.created_at?" · "+fmt(m.created_at):""}`})
+   ));
+  });
+ }else{
+  sections.push(el("p",{className:"muted",textContent:t("empty")}));
+ }
+
+ box.replaceChildren(...sections);
+ $("modal").classList.remove("hidden");
+}
+
+function render(){
+ if(!realUser)return;
+ const u=targetUser();
+ const group=u.student_group?t("group")+" "+u.student_group:"";
+ $("userLabel").textContent=[u.full_name||u.email,group||roleName(u.role)].join(" · ");
+ $("heroGreeting").textContent=`Hi, ${(u.full_name||"Student").split(" ")[0]}! 👋`;
+ $("homeGroup").textContent=group||"—";
+
+ $("impersonateBar").classList.toggle("hidden",!actingUser);
+ if(actingUser)$("impersonateText").textContent=t("controlling")+(actingUser.full_name||actingUser.id)+` (${roleName(actingUser.role)})`;
+
+ $$('[data-for="admin"]').forEach(n=>n.classList.toggle("hidden",!isRealAdmin()));
+ $$('[data-for="staff"]').forEach(n=>n.classList.toggle("hidden",!isStaff()));
+ $("usersNav").classList.toggle("hidden",!isRealAdmin());
+ $("pendingNotice").classList.toggle("hidden",u.role==="student"||u.approved);
+ $("pageHeading").textContent=t(page);updatePostPanel();
+
+ populateCourseSelects();
+ renderDashboard();
+ renderCourses();
+ renderSchedule();
+
+ const card=(title,body,meta,badge,...extra)=>el("div",{className:"list-card"},el("h4",{textContent:title}),badge&&el("span",{className:"badge",textContent:badge}),body&&el("p",{textContent:body}),el("div",{className:"meta",textContent:meta.filter(Boolean).join(" · ")}),...extra);
+ const list=(key,items,text,make)=>{
+  const box=$("list-"+key),term=document.querySelector(`[data-search="${key}"]`).value.trim().toLowerCase();
+  const found=items.filter(x=>text(x).toLowerCase().includes(term));
+  box.replaceChildren(...(found.length?found.map(make):[el("p",{className:"muted",textContent:t("empty")})]));
+ };
+ list("materials",data.materials,m=>m.title+" "+m.course,m=>card(m.title,"",[m.course,m.group_no?t("group")+" "+m.group_no:t("allGroups"),fmt(m.created_at)],null,el("div",{className:"row"},el("a",{href:m.url,target:"_blank",textContent:t("open")+" ↗"}),isStaff()&&delBtn("materials",m.id))));
+ ["news","trip","event"].forEach(k=>list(k,data.posts.filter(p=>p.kind===k),p=>p.title+" "+p.body,p=>card(p.title,p.body,[p.event_date&&fmt(p.event_date),fmt(p.created_at)],null,isStaff()&&delBtn("posts",p.id))));
+ list("lost",data.lost_items,x=>x.name+" "+x.description,x=>card(x.name,x.description,[fmt(x.created_at)],t(x.type),isRealAdmin()&&delBtn("lost_items",x.id)));
+ list("complaints",data.complaints,c=>c.subject+" "+c.details,c=>{
+  let extra=[c.reply&&el("p",{textContent:t("reply")+": "+c.reply})];
+  if(isRealAdmin()){
+   const st=el("select",{className:"control"});["new","in_progress","resolved"].forEach(s=>st.append(new Option(t(s),s)));st.value=c.status;
+   const rep=el("input",{className:"control",value:c.reply||"",placeholder:t("reply")});
+   extra.push(el("div",{className:"row"},st,rep,actionBtn("save",()=>change(sb.from("complaints").update({status:st.value,reply:rep.value.trim()||null}).eq("id",c.id))),delBtn("complaints",c.id)));
+  }
+  return card(c.subject,c.details,[c.author_name,t(c.category),fmt(c.created_at)],t(c.status),...extra);
+ });
+ list("users",isRealAdmin()?data.profiles:[],p=>(p.full_name||"")+" "+(p.university_id||""),p=>{
+  const g=el("select",{className:"control"});for(let n=1;n<=16;n++)g.append(new Option(t("group")+" "+n,n));g.value=p.student_group||1;
+  const openBtn=el("button",{type:"button",className:"ghost admin-open",textContent:t("openAccount")});
+  openBtn.onclick=()=>controlAccount(p);
+  return card(p.full_name||"—","",[roleName(p.role||"student"),p.university_id,p.student_group?t("group")+" "+p.student_group:""],p.approved?t("approved"):t("waiting"),
+   p.id!==realUser.id&&el("div",{className:"row"},
+    openBtn,
+    p.role==="student"&&g,
+    p.role==="student"&&actionBtn("save",()=>change(sb.rpc("admin_set_user",{target:p.id,new_approved:p.approved,new_group:g.value}))),
+    actionBtn(p.approved?"revoke":"approve",()=>change(sb.rpc("admin_set_user",{target:p.id,new_approved:!p.approved,new_group:p.role==="student"?g.value:null})))
+   )
+  );
+ });
+
+ const today=data.schedule.filter(s=>s.day===new Date().getDay()&&String(s.group_no)===String(u.student_group||1));
+ $("todayCount").textContent=u.student_group?today.length:"—";
+ $("homeToday").replaceChildren(...(today.length?today.map(s=>card(s.subject,"",[s.start_time.slice(0,5)+" - "+s.end_time.slice(0,5),s.room])):[el("p",{className:"muted",textContent:t("noToday")})]));
+ $("profileInfo").replaceChildren(el("p",{textContent:[u.email||"",roleName(u.role),u.university_id,group].filter(Boolean).join(" · ")}));
+}
+
+function renderSchedule(){
+ const rows=data.schedule.filter(s=>String(s.group_no)===$("groupView").value),body=$("scheduleRows");
+ if(!rows.length)return body.replaceChildren(el("tr",{},el("td",{colSpan:5,textContent:t("noSchedule")})));
+ const out=[];let lastDay=null;
+ rows.forEach(s=>{
+  if(s.day!==lastDay){lastDay=s.day;out.push(el("tr",{className:"day-sep"},el("td",{colSpan:5,textContent:DAYS[s.day][i()]})))}
+  out.push(el("tr",{},...[DAYS[s.day][i()],s.subject,s.start_time.slice(0,5)+" – "+s.end_time.slice(0,5),s.room].map(v=>el("td",{textContent:v})),el("td",{},isRealAdmin()&&delBtn("schedule",s.id))));
+ });
+ body.replaceChildren(...out);
+}
+
+function onSubmit(id,fn){$(id).addEventListener("submit",e=>{e.preventDefault();run(e.submitter||e.target.querySelector("[type=submit]"),()=>fn(e.target))})}
+function insertForm(id,table,build){onSubmit(id,async form=>{
+ const row={};for(const [k,v] of new FormData(form))row[k]=v.trim();
+ if(build&&build(row)===false)return;
+ await q(sb.from(table).insert(row));form.reset();toast(t("saved"));await load();
+})}
+
+insertForm("complaintForm","complaints");insertForm("lostForm","lost_items");
+insertForm("postForm","posts",r=>{r.kind=KIND[page];r.event_date=r.event_date||null});
+insertForm("materialForm","materials",r=>{r.group_no=r.group_no?Number(r.group_no):null});
+insertForm("scheduleForm","schedule",r=>{r.group_no=Number(r.group_no);r.day=Number(r.day);$("groupView").value=r.group_no});
+insertForm("assignmentForm","assignments",r=>{r.group_no=r.group_no?Number(r.group_no):null;r.due_at=new Date(r.due_at).toISOString();r.created_by=realUser.id});
+insertForm("courseForm","courses",r=>{r.progress=Number(r.progress||100)});
+
+onSubmit("loginForm",async()=>{
+ const email=$("loginEmail").value.trim().toLowerCase();
+ const pass=$("loginPassword").value;
+ const isStudentDomain=validIuEmail(email);
+
+ // Students (@iu.edu.eg) MUST have @sis in their password; Admin emails are exempt
+ if(isStudentDomain && !validSisPass(pass)){
+  return toast(t("badPassSis"),true);
+ }
+
+ const r=await q(sb.auth.signInWithPassword({email,password:pass}));
+ $("loginForm").reset();await enter(r.user);toast(t("loginSuccess"));
+});
+
+onSubmit("registerForm",register);
+
+onSubmit("emailForm",async()=>{
+ if(!isRealAdmin())return;
+ const newEmail=$("newAdminEmail").value.trim().toLowerCase();
+ if(!newEmail)return toast(t("required"),true);
+ await q(sb.auth.updateUser({email:newEmail}));
+ realUser.email=newEmail;
+ render();
+ toast(t("emailUpdated"));
+});
+
+onSubmit("passForm",async f=>{
+ const p=$("profPass").value;
+ if(validIuEmail(realUser.email)&&!validSisPass(p))return toast(t("badPassSis"),true);
+ await q(sb.auth.updateUser({password:p}));f.reset();toast(t("saved"));
+});
+onSubmit("profileForm",async()=>{const n=$("fullName").value.trim();if(n)await change(sb.from("profiles").update({full_name:n}).eq("id",targetUser().id))});
+
+$("tabLogin").onclick=()=>authView("login");
+$("tabRegister").onclick=()=>authView("register");
+$("regRole").onchange=renderRoleFields;
+$("exitImpersonateBtn").onclick=exitControlAccount;
+$("forgotBtn").onclick=e=>run(e.target,async()=>{const email=$("loginEmail").value.trim().toLowerCase();if(!email)return toast(t("enterEmail"),true);await q(sb.auth.resetPasswordForEmail(email));toast(t("resetSent"))});
+$("logoutBtn").onclick=e=>run(e.target,async()=>{await sb.auth.signOut({scope:"local"});showLogin()});
+$("languageSelect").onchange=$("appLanguageSelect").onchange=e=>setLang(e.target.value);
+$("themeBtn").onclick=()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
+$("refreshBtn").onclick=()=>load();
+$("menuBtn").onclick=()=>$("sidebar").classList.toggle("open");
+$$(".nav-btn[data-page]").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+$("annToggle").onclick=()=>openSub(!$("annSub").classList.contains("open"));
+$$("[data-search]").forEach(n=>n.oninput=render);
+["assignFilterTime","assignFilterCourse","assignSearch"].forEach(id=>$(id).addEventListener("input",renderDashboard));
+$("groupView").onchange=renderSchedule;
+
+setTheme(pref.get("theme")||"light");
+applyLanguage();
+(async()=>{
+ try{
+  sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+  const {session}=await q(sb.auth.getSession());
+  if(session)await enter(session.user);else showLogin();
+ }catch(e){showLogin();toast(e.message,true)}
+})();
+</script>
+</body>
+</html>
